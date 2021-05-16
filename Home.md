@@ -1232,6 +1232,17 @@ PUT: also used for sending data to a server or for creating/updating a resource,
 
 ### Command Injection: Find & Exploit (PHP)
 
+Executing a Command Injection attack simply means running a system command on someone's server through a web application. Executing the command is, of course, the easy part, the hard part is finding and exploiting the vulnerable crack in the system which could be anything from an insecure form field on a web page to an open port in the network interface.
+
+In this module, you will learn how to find and exploit a command injection vulnerability.
+
+LEARNING OUTCOMES
+
+Learner finds a command injection vulnerability on a website.
+Learner exploits a command injection vulnerability on the website.
+
+
+
 ### Web Hosting Basics (Apache)
 
 ### Ansible Introduction
