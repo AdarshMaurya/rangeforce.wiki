@@ -1243,33 +1243,33 @@ Learner exploits a command injection vulnerability on the website.
 
 https://badcyber.com/new-mirai-attack-vector-bot-exploits-a-recently-discovered-router-vulnerability/
 
-Executing a Command Injection attack simply means running a system command on someones server through a web application. Executing the command is of course the easy part, the hard part is fi nding and exploiting the vulnerable crack in the system which could be anything from an insecure form  eld on a web page to an open port in the network interface.
-This is in fact the  first reason why you should always set up your server with multiple user accounts, so diff erent processes that don’t need access to each others  less and even if your application is vulnerable, no exploit can do serious harm. A web application especially should never have root permissions.
+Executing a Command Injection attack simply means running a system command on someones server through a web application. Executing the command is of course the easy part, the hard part is finding and exploiting the vulnerable crack in the system which could be anything from an insecure form eld on a web page to an open port in the network interface.
+This is in fact the first reason why you should always set up your server with multiple user accounts, so different processes that don’t need access to each others less and even if your application is vulnerable, no exploit can do serious harm. A web application especially should never have root permissions.
 Finding a vulnerability
-First you need to think of all the ways your server and the outside world can communicate with each other. Pen testers would probably start with mapping out all available IPs and ports to a nd out what services are running on a server. We however are going to concentrate on the simplest approach - we’re going to try to attack a server through a website, because a submitted form sends information to the server and probability is high that the server will respond through the website with something in return.
-To fi nd a vulnerable form all you need to do is try a bash command in all of the inputs (just like XSS). For example ls; should list all  less in whatever directory the webapp is at (Windows servers have diff erent commands, like dir &). Depending on what command is executed in the server you may need to adjust the testing command to ; ls;. Sometimes even when the input is vulnerable you wont know it, because even though the command executes the server doesn’t reveal the results. In this case you could try pinging your server (; ping -c 4 172.521.43.11;) and checking your logs to see if the ping reaches your server.
+First you need to think of all the ways your server and the outside world can communicate with each other. Pen testers would probably start with mapping out all available IPs and ports to and out what services are running on a server. We however are going to concentrate on the simplest approach - we’re going to try to attack a server through a website, because a submitted form sends information to the server and probability is high that the server will respond through the website with something in return.
+To find a vulnerable form all you need to do is try a bash command in all of the inputs (just like XSS). For example ls; should list all less in whatever directory the webapp is at (Windows servers have different commands, like dir &). Depending on what command is executed in the server you may need to adjust the testing command to ; ls;. Sometimes even when the input is vulnerable you wont know it, because even though the command executes the server doesn’t reveal the results. In this case you could try pinging your server (; ping -c 4 172.521.43.11;) and checking your logs to see if the ping reaches your server.
 Example vulnerability
 The most obvious form that may be vulnerable is one that clearly executes some system command on the server. Take for example this pinging service. Enter an IP and it’ll ping 4 times and give you the results.
  
 Command Injection Basics – RangeForce
   The format of the returned (red) text sure looks like something from a Linux terminal. If you’re familiar with Unix Bash you’ll recognize this as the ping command which works just by supplying the IP: ping 104.244.42.1. In fact, that’s exactly what the server does in this case.
 Not all vulnerabilities are so obvious though. Usually the input doesn’t look strange at all.
-Here you can upload a  le or add an url directing to a  le to update your pro le image. What you don’t see is that in the background a command called convert is used to crop your image from a rectangle to a circle. To  end this kind of a vulnerability you can insert a command separated by semicolons;
+Here you can upload a le or add an url directing to a le to update your prole image. What you don’t see is that in the background a command called convert is used to crop your image from a rectangle to a circle. To end this kind of a vulnerability you can insert a command separated by semicolons;
 
 Command Injection Basics
-You can see that the pwd printed out the web applications current directory in the errors  eld. Why does this work? Because there’s a PHP line in the server that looks like this: . And when we insert   as the url then what gets executed in bash is
-which stops the convert  le and runs our own.
+You can see that the pwd printed out the web applications current directory in the errors eld. Why does this work? Because there’s a PHP line in the server that looks like this: . And when we insert   as the url then what gets executed in bash is
+which stops the convert le and runs our own.
 Real world importance
 Being able to run commands as a certain user on a system means having almost full access to that account. So everything from your code to database credentials may be available for the hacker. Or if the cyber criminal so chooses he or she can silently replace content on your site that suits his or her preferences.
-There are large scale attacks going around that exploit speci fic vulnerabilities. For example in 2016 an exploit was found on a router that used the NTP servers ability to run commands remotely to build a botnet. Millions of routers were vulnerable to this and there are many more attacks like this against routers and other things connected to the internet.
+There are large scale attacks going around that exploit specific vulnerabilities. For example in 2016 an exploit was found on a router that used the NTP servers ability to run commands remotely to build a botnet. Millions of routers were vulnerable to this and there are many more attacks like this against routers and other things connected to the internet.
 What I’m saying is Command Injection is still very much a thing and your web application could be scanned for vulnerabilities at any time so make sure to protect yourself.
 OMG save my server!
 There are many ways to protect against this.
 Don’t run system commands
-Well obviously this is the perfect protection, but not exactly plausible in every situation. Just make sure you really need to execute system commands before implementing them. A good practice instead is to use methods speci cally designed for use-cases like this - pcntl_fork and pcntl_exec. Many developers do not like to use these as implementation is not always straight forward. Additionally instead of wget developers should use PHP Client URL library for fetching  les from external resources.
+Well obviously this is the perfect protection, but not exactly plausible in every situation. Just make sure you really need to execute system commands before implementing them. A good practice instead is to use methods specically designed for use-cases like this - pcntl_fork and pcntl_exec. Many developers do not like to use these as implementation is not always straight forward. Additionally instead of wget developers should use PHP Client URL library for fetching les from external resources.
 Validate user input
-If there is no way around executing system commands then you need to make sure the user has not written any malicious code into a form  eld. The easiest way is to just check for suspicious symbols like ; and #. This is called blacklisting. To be really sure however you’ll need to instead make sure what kind of strings are allowed and whitelist the symbols. For example if your command accepts a  lename then you need to whitelist letters, numbers and the dot ..
-Here’s a PHP example with Regex where a user can delete a  le:
+If there is no way around executing system commands then you need to make sure the user has not written any malicious code into a form eld. The easiest way is to just check for suspicious symbols like ; and #. This is called blacklisting. To be really sure however you’ll need to instead make sure what kind of strings are allowed and whitelist the symbols. For example if your command accepts a lename then you need to whitelist letters, numbers and the dot ..
+Here’s a PHP example with Regex where a user can delete a le:
   if (preg_match('/^[a-zA-Z0-9]+\.[a-z]{1,5}$/g', $filename)) {
           exec('rm {$filename}'); // is filename so execute command
   } else {
@@ -1283,15 +1283,15 @@ a; pwd;
 convert
   
 16/05/2021 Command Injection Basics – RangeForce
-Whitelisting  lenames and URLs might turn out neigh to impossible with a simple regular expression. File names and URLs can contain valid characters which the reg- ex will match against and block.
+Whitelisting lenames and URLs might turn out neigh to impossible with a simple regular expression. File names and URLs can contain valid characters which the reg- ex will match against and block.
 The next example is vulnerable, as it does no sanitation of user input. The user can insert any malicious code that he can come up with and PHP will execute it on the server.
   if (!empty($_POST['uri'])){
           $newfile = 'uploads/users/'.end(explode('/', $_POST['uri']))
           exec("wget -O {$newfile} {$_POST['uri']}", $o, $r);
           $errors = array_merge($errors, $o);
 }
-A quick  x for this can be the usage of escapeshellarg() method, that will add single quotes around all the user input. This approach is acceptable but not always the best.
-As an additional precaution the developer should be aware of is that sometimes he needs to be get additional parameters from the website dynamically. A good example here is ImageMagick, which does image manipulation. The next example is the path shown to the enduser after something unexpected was encountered. Additionally to the  lename, the address is indicating acceptance of additonal arguments - x and y, which the user is able to change.
+A quick x for this can be the usage of escapeshellarg() method, that will add single quotes around all the user input. This approach is acceptable but not always the best.
+As an additional precaution the developer should be aware of is that sometimes he needs to be get additional parameters from the website dynamically. A good example here is ImageMagick, which does image manipulation. The next example is the path shown to the enduser after something unexpected was encountered. Additionally to the lename, the address is indicating acceptance of additonal arguments - x and y, which the user is able to change.
   ../?page=profile_image&id=6&filename=uploads%2Fusers%2F
   image_1_520x347.JPG&x=0&y=0
 In this case the code must sanitize also the arguments to allow just integer values to be passed and bail on anything else.
@@ -1307,6 +1307,86 @@ Setting up and managing a web server is one of the many tasks a DevOps engineer 
 
 In this module, you will learn how to set up a web server with the use of the Apache HTTP Server.
 
+Setting up a website might be easier than you think. Using Apache is one of the simplest ways to go about it. For those not familiar with it, Apache is a web server software package available on Linux systems. It is one of the most popular web servers on the market, and for good reason. It’s free and completely open-source. But it’s also feature-rich, simple to set up, and easy to work with. Let’s delve into how to set up your website using Apache.
+
+Installing Apache
+First of all, if you don’t already have Apache on your machine, you’ll obviously need to install it. To install apache2 on a Linux machine, run these two commands:
+
+sudo apt update
+sudo apt install apache2
+Running these commands will automatically install all the required packages for you. If you made it through the installation process without encountering any errors, your server should be ready. To test its readiness, use your browser to go to this site: http://LOCALHOST or http://YOUR_IP_ADDRESS. 
+
+Important Files And Directories
+Now that you have Apache installed, let’s review some of the more important files and directories of an Apache server!
+
+Content directory
+Apache comes with a basic site, the “It works!” page above. It is located at /var/www/html. This directory contains actual web content that you can serve to your users. If you are only hosting one domain on your server, you can add content straight into this directory.
+
+Server configuration directory
+All the files that configure Apache are located in /etc/apache2. The main configuration file is /etc/apache2/apache2.conf. It contains some global configurations for your server and is responsible for loading other configuration files. A file named /etc/apache2/ports.conf specifies the ports that Apache will listen on. By default, Apache listens on port 80, and also on port 443 if SSL is enabled. A subdirectory callled /etc/apache2/sites-available/ stores the site-specific configuration files for each virtual host. That’s different than the /etc/apache2/sites-enabled/ subdirectory, which stores sites that have been enabled. When a site is enabled, Apache will read the files in this directory to complete that site’s configuration.
+
+Server logs directory
+Apache stores its access logs in /var/log/apache2/access.log and its error logs in /var/log/apache2/error.log.
+
+Some Basic Commands
+The following are some basic commands that you will need in order to manage your server. You can enable your Apache site by using the command a2ensite (Apache 2 enable site) and disable it by using a2dissite (Apache 2 disable site).
+
+sudo a2ensite YOUR_DOMAIN.conf
+sudo a2dissite YOUR_DOMAIN.conf
+YOUR_DOMAIN is the name of your site’s virtual host configuration file, minus the “.conf” extension. We’ll see an example of this below. To start or stop your Apache server, you can run:
+
+sudo systemctl start apache2
+sudo systemctl stop apache2
+You can also restart your server with one command using. To do so, use:
+
+sudo systemctl restart apache2
+Sometimes, when making configuration changes, you don’t want to spend the time and effort it takes to restart your server. In these situations, instead of restarting the server, you can try reloading it by using the following command.
+
+sudo systemctl reload apache2
+Setting Up Virtual Hosts
+What if you need to host multiple websites on the same server? Virtual hosts enable you do that. It’s a method for allowing multiple domain names to use the same physical server and share computational resources. If you’ll be hosting multiple sites on the same server, it’s a good idea to not store all your web content in the same location (/var/www/html). Instead, you should create a separate directory for each of your domains. Let’s say that we are creating a site with the domain name “mysite.com”.
+
+sudo mkdir /var/www/mysite.com
+You can then fill web content for that domain in the domain-specific directory. The following command creates an empty index file for your site.
+
+sudo touch /var/www/mysite.com/index.html
+The contents of that index file could be as simple as the following:
+
+<html>
+   <body>
+       <h1>This is your index page :) </h1>
+   </body>
+</html>
+For Apache to serve your content, it will need configuration files for this specific domain. So you need to create a configuration file named “YOUR_DOMAIN.conf” in the “sites-available” directory. You can do so using the following command:
+
+sudo touch /etc/apache2/sites-available/mysite.com.conf
+Apache comes with a default configuration file located at /etc/apache2/sites-available/000-default.conf. You can copy the contents over and make modifications as necessary.
+
+<VirtualHost *:80>
+   ServerAdmin admin@mysite.com
+   ServerName mysite.com
+   DocumentRoot /var/www/mysite.com
+   ErrorLog ${APACHE_LOG_DIR}/error.log
+   CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+The “DocumentRoot” line specifies the location of the web content used for this site. The “ServerName” line specifies what users should type in the address bar to reach your site. Finally, you should put your email address in the “ServerAdmin” line so that your users will have someone to contact when they experience issues with the site. Now you are all done configuring your site! Simple, right? When your site is ready, you can enable it by running:
+
+sudo a2ensite mysite.com.conf
+It’s also a good idea to disable the default site that came with Apache. Use this command to do that:
+
+sudo a2dissite 000-default.conf
+Finally, check for configuration errors and reload Apache to finalize your changes.
+
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+Hurray! Now when you browse to http://YOUR_DOMAIN, you should see an HTML page that says:
+
+Index Page
+
+Your site is now running and ready to serve the Internet!
+
+Conclusion
+Apache is an easy-to-use web server that is widely adopted in the industry. As evidence of that, in just a few minutes today, you learned how to set up your website using Apache. You’re off to a great start, and where you go from here on the web is up to you!
 
 ### Ansible Introduction
 
