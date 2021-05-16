@@ -1027,6 +1027,209 @@ You have another file, copy.txt, in which you must copy and cut text according t
 
 ### Introduction to OSI Networking Model
 
+The Open Systems Interconnection (OSI) model is a conceptual framework used to describe and standardize the communication functions of a networking system.
+
+In this introductory module, you will learn all about it and familiarize yourself with the foundations of networking.
+
+Understand the OSI Model and Its Seven Layers
+First, take a look at a brief overview about networks in general.
+
+Introduction
+Networks play a crucial role in our lives. Nowadays, it is impossible to imagine a world without social media, traffic apps, online games, cell phones — and without the Internet in general. All these technologies are built on a solid basis of computer and data networks.
+
+In its most basic definition, a network is a connection of various elements. When talking about data networks, those connected elements are computers.
+
+Let's first start with the definition of a computer and why it is important. A computer is a system that processes data, receives instructions, and presents results. A computer has three main parts:
+
+CPU: the processor. This is where all the calculations and operations are performed.
+I/O: inputs and outputs. For example, a keyboard, screen, network interface cards, USB ports, touch screen, speakers, remote control, etc.
+Memory: memory relates to any kind of storage. When talking about memory, we refer to storage in all the forms we know. For example, SD cards, solid-state drives, hard disks, RAM, or internal CPU registers.
+Now that all the definitions are clear, we can say that a computer is a system that processes data, receives instructions, presents results, and stores the information. It can show images or videos; control an engine; route traffic on the Internet; protect networks and applications; and serves to search a website. In short, it can do all the things that we are taking for granted today.
+
+Going back to a computer network, it is possible to say that the connection of all these computers is performed by different appliances (that are actually also computers). Computers that connect to the network, that is clients and servers, are called End Devices. The End Devices actually connect to the network through its NIC (Network Interface Card). The computers that interconnect the End Devices are called Intermediate Devices. All of these nodes interact with each other following rules, protocols, and a reference model. This is where the OSI model comes into play.
+
+Seven layers to rule the communications
+OSI model is an approach that aims to classify all the protocols and technologies used in Data and Computer Networks in seven layers. This approach facilitates the communication process, standardization of technologies, and the study of networking protocols.
+
+When talking about the OSI model, there are a few definitions that need to be clear:
+
+Source: the sender of the communication.
+Destination: the receiver of the communication.
+Channel: the medium of the communication.
+A computer network or telecommunication system is not different from human communication. When two people talk, they follow some rules. They have to use a common language, make eye contact, wait for their turns, speak clearly, and in case the message is not understood, ask for a repetition. In this communication, it is also possible to identify some main elements:
+
+Message: the idea that is going to be communicated.
+Speaker: the person who speaks and transmits the message.
+Listener: the person who listens and hopefully understands the message.
+Transmission media: the channel that is used to transmit the message. In this particular case, the air.
+In a telecommunications scenario, there is a sender (source), a receiver (destination), a message, and some kind of a transmission media.
+
+The rules in telecommunications are the protocols. The protocols set the behaviors of transmissions, control the amount of data sent, translate domain names into IP addresses, and so on. There are several protocols for each phase from the transmission to the reception and data processing. During this trip, data is adapted and transformed.
+
+The OSI model classifies these protocols for each layer. This is one of the functions of the layered approach. The OSI model is divided into seven layers.
+
+7 Application - Services: HTTP, DNS, SMTP, IMAP and User Application
+6 Presentation - Formats, Compressing, Encrypting
+5 Session - Dialogs between client & server, Remote Procedure Call
+
+4 Transport - TCP, UDP, Ports, Segments, Applications & Multiplexing
+3 Network - IP addressing, Packets and Routing.
+2 Data Link - Physical addressing (MAC), Frames and Switching
+1 Physical - Communication media: Copper, Fiber, Wireless
+
+Physical: layer for different kinds of transmission media. The protocols inside this layer are related to cables, connectors, and signals.
+Data Link: layer where the MAC addressing takes place.
+Network: this layer is related to IP addresses and routing.
+Transport: this layer is in charge of applications multiplexing, flow control, and error recovery.
+Session: layer for data exchange; also provides some services to the upper layers.
+Presentation: layer for data formatting.
+Application: this layer provides a user interface. It is where the applications originate data to be transmitted.
+
+Describe the Functions of Every Layer
+Let's take a look at each layer. The main idea that summarizes the communication process is encapsulation and de-encapsulation. When data, in the sender, is going to be sent, the operating system starts to process and encapsulate the information. This information, at every layer, receives a different name that is going to be defined in the following Steps. The generic name of this piece of information is PDU: Protocol Data Unit.
+
+Physical Layer
+The physical layer is related to hardware, connectors, cabling, electrical signals, electromagnetic signals, and everything else that's linked to the communications media.
+
+Before any data is transmitted, there should be a physical channel between the source and the destination. It is not possible to transmit anything without a copper or fiber cable. When talking about wireless communications, the physical media is already present (the air all around us).
+
+This layer has standards from the following organizations: ISO, EIA/TIA, ITU-T, ANSI, IEEE. In the physical layer, it is possible to distinguish three types of communications media: air, fiber, and copper.
+
+Air: used by WiFi and wireless standards. Air is used by electromagnetic signals, leveraging microwave frequencies to cover wide areas, where copper cabling is normally more expensive. Some well-deployed technologies are Bluetooth, cellular 4G, and WiFi. There have been several new technologies surrounding WiFi during the last years. The last generation of WiFi is WiFi6, capable of around 9 Gbps in wireless speed. The following table summarizes the WiFi generations and their characteristics.
+
+| Generation| 1| 2| 3| 4| 5| 6|
+| IEEE Standard| 802.11b| 802.11a| 802.11g| 802.11n| 802.11ac| 802.11ax|
+| Year Released| 1999| 1999| 2003| 2009| 2014| 2019|
+| Frequency| 2.4 GHz| 5 GHz| 2.4 GHz| 2.4 GHz & 5GHz|  2.4 GHz & 5GHz|  2.4 GHz & 5GHz|
+| Max Data Rate| 11 Mbps| 54 Mbps| 54 Mbps| 600 Mbps| 6.9 Gbps| 9.6 Gbps|
+
+Fiber: the fastest and most reliable communications media. It uses light pulses to transmit data. It is used for backbone long-distance connections and high-capacity links. Because of its capacity and immunity to radiofrequency and electromagnetic noise, it is normally more expensive than copper, although these costs are going down. Some use examples are enterprise networks, fiber connection to personal houses, long haul networks, and submarine cable networks. In long-haul fiber, single-mode fiber is used. In LAN environments, the preferred technology is multi-mode. There are four main types of connectors:
+SC, FC, LC, ST
+
+Copper: the most used media. The transmission signals are electrical. It is widely deployed in corporate scenarios, it is found in LAN (Local Area Network) and WAN (Wide Area Networks) deployments. Examples include UTP cables and RJ-45 connectors. Cables can be either coaxial or twisted pair cables. There are two types of UTP patch cords, based on the color-coding in the connector. The color-coding is TIA/EIA 568-A and TIA/EIA 568-B.
+
+When the cable has two ends with the same color-coding, the cable type is called direct. On the other hand, when it has two different types on both ends, we are talking about a cross-over cable.
+
+Depending on the technology and transmission media, different signal treatment is used. When the encapsulated PDU (protocol data unit) (the frame) is received from the data link layer, it has to be inserted onto the media. This frame is converted into electrical signals, light pulses, or radio waves. It could be coded or modulated.
+
+Data Link Layer
+The data link layer is the layer that controls the communications between end devices. It permits upper-layer protocols to access physical media (copper, optical fiber, or air) and also performs some basic error detection.
+
+This layer is divided into two sub-layers: Logical Link Control (LLC) and Media Access Control (MAC).
+
+LLC: enables the communication between apps from the upper layers and the computer's NIC.
+MAC: is in charge of data encapsulation, and as its name states, media access control.
+
+| Network| Network Layer Protocol|
+| Data Link - LLC Sub Layer| LLC Sublayer (IEEE 802.2)|
+| Data Link - MAC Sub Layer| Ethernet(IEEE 802.3), Ethernet(IEEE 802.11), WPAN(IEEE 802.15)|
+| Physical| Ethernet Standards: Ethernet (Fast, Gigabit), WLAN standards: WiFi (1,2,3,4,5), WPAN standards: Bluetooth, RFID etc|
+
+The data link layer is responsible for data encapsulation as frames. When the PDU is received from the upper layers (PDU in the network layer is called a packet), the PDU needs to be sent onto the media. Before that can occur, the data link layer adds a header with valuable information. This header contains two MAC addresses, one is for the sender and the other for the recipient.
+
+This layer can encapsulate many layer 2 protocols. The main idea is that TCP/IP could be sent through various kinds of media. All these different media and technologies allow the use of different kinds of encapsulations in layer 2. Thus, satellite links do not use MAC addresses. Point-to-point WAN links use their own layer 2 protocols and data link addressing scheme. MAC addresses are found only in Ethernet.
+
+When one host needs to transmit to another host, the source has the receiver's IP address. To transmit, the source needs to know the receiver's MAC address as well, so the Address Resolution Protocol (ARP) is used. Using broadcast, ARP searches for the receiver's MAC address and records the relationship between the IP and MAC in the ARP table inside the operating system of the sender.
+
+MAC addresses are processed and utilized by switches. There is a MAC address table inside every switch. Inside this table, every port is associated with a MAC address if it is connected to a single host, or a group of various MAC addresses when connected to another switch.
+
+The MAC address is formed by two parts:
+
+OUI| VENDOR = 00:00:00 | 00:00:00 - 24 bit number or three octets
+
+
+Here, OUI stands for the vendor ID. For example, for NICs built by Broadcom, there are some groups of OUIs. The other part of the address, VENDOR ASSIGNED, is given by the vendor to identify all NICs they assemble.
+
+Network Layer
+The network layer is responsible for IP addressing. An IP address is like a postal address. Whenever you are writing a letter, it is important to add the destination address. Every detail has to be correct, from the country to the apartment number. When the letter travels across various checkpoints to its destination, a routine check is made to make sure that the address is complete and valid, and that the envelope is intact and its contents safe. The same happens to a packet traveling through layer 3 (PDU is called a packet in this layer). This packet encapsulates one of the many applications of upper layers, but layer 3 is in charge of guaranteeing that this packet reaches its destination.
+
+The main parts are the source address and the destination address that show respectively the addresses of the source and destination hosts.
+
+An IP address can be classified in many ways. One of the most common distinctions is between public and private IPs. When the Internet started gaining popularity in the 1990s, there were not enough available IP addresses. Thus, there was a need for a new addressing scheme. Years later, IPv6 started to see action (the original IPv4 was not enough). But before that, Network Address Translation (NAT) was used to save IP addresses. The main concept is that every IP address is routable across the Internet. Every single IP address could be used only once and was lost after that. To tackle this issue, an IP plan was created. With this approach, a special set of IP addresses can be assigned inside every LAN and the same addresses can be used in other places. For example, my laptop's IP could be 192.168.1.10 in my home LAN and my brother could have the same IP for his tablet in his office.
+
+The following IP addresses ranges can be used in private networks:
+
+Thus we can say that every IP that is not in this group is public.
+
+Another important idea concerns the parts of an IP address, and how it relates to its netmask. An IPv4 address is a group of 4 octets. Each octet is formed by 8 bits. The netmask is grouped similarly. E.g., given an IP address and a netmask, it is possible to write them in binary:
+
+192.168.1.10   = 11000000.10101000.00000001.00001010
+
+255.255.255.0  = 11111111.11111111.11111111.00000000
+
+To know the network address of 192.168.1.10, you just have to perform a LOGICAL AND between the host IP and its netmask. Following the example, it is possible to say that the network address, also referred to as the subnet, is:
+
+192.168.1.0    = 110000000.10101000.00000001.00000000
+
+Transport Layer
+
+The transport layer is responsible for the logical communication between the applications of clients and servers. It could be said that the transport layer is the link between the low-level layers and the application layers. Imagine you are on a plane and every group of seats represents the packets of a given application. There is group A, group B, group C, and group D. Every group is related to a different application, but they are all traveling together in the same plane (in our case, the same physical media). If every group stands for a specific application, then every person in this group stands for an IP packet that shares the media with many others. We use several applications, video, and regular chat, web browsing, etc., and all of them travel across the same communication media. Thanks to layer 4, our operating system can differentiate between the packets and connect them to correct applications.
+
+The Transport Control Protocol (TCP) is one of the protocols of the transport layer. It is used when data needs a reliable way to be transmitted. Every HTTP site, financial transaction, e-mail sent, etc, relies on TCP. The TCP structure is quite complex. Source port and destination port identify the application, while the sequence number and acknowledgment number are ways to control the transmission and the order of the packets. The window is related to the amount of data transmitted, and the control bits handle the way sessions are started and closed.
+
+Some applications that use TCP are HTTP, SMTP, IMAP, FTP, SSH.
+
+The other protocol used in the transport layer is the User Datagram Protocol (UDP). It is useful when it is necessary to pass data that is susceptible to any retransmission or delay. In these scenarios, it is important to send a continuous stream without any retransmissions, but some errors or packet losses are acceptable. Examples of these implementations are audio and video streaming. As it is shown in the following image, the UDP header is much simpler than TCP. The most relevant fields are the source and the destination port.
+
+Common applications that use UDP are DNS, TFTP, and SNMP.
+
+When it comes to the data link layer, we talk about MAC addresses. When talking about the network layer, the focus is on the IP addresses. But when discussing the transport layer, we talk about ports. Ports are identifiers. These identifiers are formed by 16 bits. There are TCP and UDP ports that are in some way established for most of the applications. You'll find the list of most common applications and their ports [here](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers).
+
+It is very important to know that there is an association called a socket between the IP address and the port. There is one socket on the client-side, originating the communication, and one socket on the server-side. The source port is related to the originating application of the client. Each socket is bound to a port number so that the TCP layer could identify the correct application and send the data to the right place. There is a classification for the range of ports and there is a fixed group for source ports. The client's source ports are always assigned inside this group. This group is called the Private or Dynamic ports range.
+
+|Port Ranges| Category|
+|0 - 1023| Well-Known Ports|
+|1024 - 49151| Registered Ports|
+|49152 - 65535| Private/Dynamic Ports|
+
+Session Layer
+The session layer is responsible for creating and maintaining dialogs between the client and server applications. This layer handles data exchange and is in charge of initiating dialogues and keeping them active. It also deals with resetting sessions and is responsible for their checkpoints and recovery.
+
+A Remote Procedure Call (RPC) is an implementation of the session layer. This is where the session layer is often implemented.
+
+Presentation Layer
+The presentation layer has three main functions:
+
+Formatting data in the source host in order to present this data to the destination host. This guarantees compatibility.
+Compressing data that is later going to be decompressed by the destination host.
+Encrypting and decrypting data.
+The presentation layer formats data for the application layer. It is also responsible for file standards. When talking about the presentation layer, we can think about file formats like MPEG, GIF, JPEG, PNG, etc.
+
+Application Layer
+The application layer is the top layer of the OSI model. This layer is often compared to the TCP/IP model, which groups the session, presentation, and application from OSI and treats them as one big layer. This is also called application, but from the TCP/IP perspective. This approach tries to demonstrate how closely related the top application layers are, and how they interact. You'll also see how they are implemented in computer programs and operating systems. The rest of the layers provide the application layer with their services (IP addressing, congestion control, applications multiplexing, etc).
+
+Before going into detail, it is important to notice how hosts are connected in a network. We already described IP addressing, and source and destination ports. Usually, destination ports are mapped to well-known ports and applications. These applications, like web servers, on the destination side, are running on servers, and the applications that run on clients are the ones familiar to everyone, like web browsers, instant messaging, video and audio streaming, etc. Thus it could be said that there are server-side and client-side applications.
+
+Common Application Layer Protocols
+The application layer protocols are constantly evolving. Continuously, new features of protection mechanisms are added. These are the most common application layer protocols.
+
+DHCP
+Dynamic Host Configuration Protocol (DHCP) is in charge of configuring any host with an IP address, subnet mask, and other optional settings, without the intervention of a person. This is how a host normally obtains an IP address in a network. When one connects to a network, the host automatically searches, requests, and obtains its IP address. It can be divided into four phases:
+
+1. DHCPDISCOVER: the client sends a broadcast searching for a DHCP server.
+2. DHCPOFFER: the server receives the request and sends a lease offer to the client.
+3. DHCPREQUEST: the client sends a message to the server, formally requesting the resources.
+4. DHCPACK: the server confirms that the resources have been allocated.
+
+DNS
+Domain Name System (DNS) is a common naming system for anything Internet-related. Domain names allow us to easily remember and type internet addresses. At the beginning of the Internet era, one had to enter IP addresses to navigate on the Internet. Nowadays, the DNS service converts the domain names into IP addresses without human intervention. This happens internally in the operating system when it asks its DNS server for an IP address, and this server asks another server, and so on. This process is repetitive and is organized in a hierarchy.
+
+HTTP
+Hypertext Transfer Protocol (HTTP) is the protocol behind web applications. When a client opens a web browser and enters an URL or an IP address, it establishes a connection to a web server. The server is prepared with a web service, normally listening on port 80 or 443. The browser understands the parts of an URL address.
+
+After the browser interprets the address, it asks the operating system to connect to the server. The operating system uses the DNS protocol to search for the IP address of the URL address. When the IP is known, the client starts an HTTP request to the server through a GET request. Responding to the request, the server sends the necessary resources to render the application page such as HTML markup, javascript code, and images. Finally, the web browser deciphers the HTML code that was sent to it and adapts the page for the browser window.
+
+An HTTP message has two parts: the header and the *'body**. These messages can go both ways, either as requests from clients to servers, or responses from servers to clients.
+
+In HTTP, there are three common types of messages:
+
+GET: used for requesting data (HTML pages). This is the most used method, but it should only be used for requesting data, not modifying it. As this request can be cached and remain in the browser, it is not advisable to use it with sensitive information.
+
+POST: used for sending data or for creating/updating a resource. Unlike the GET requests, the POST requests are never cached nor bookmarked and they don't remain in the browser history. The data is stored in the body of the HTTP message. POST generates new child resources with every request — it does not overwrite the resource but generates a new one.
+
+PUT: also used for sending data to a server or for creating/updating a resource, but there are some important differences. It always generates a new resource on the server-side, replacing whatever was there beforehand. Thus, it is possible to create or overwrite a resource in a known URL.
+
+
 ### Command Injection: Find & Exploit (PHP)
 
 ### Web Hosting Basics (Apache)
