@@ -933,6 +933,98 @@ Which of the following best describes the common vulnerability of injection seen
 
 ### Vim Usage: Beginner
 
+It's no secret that Vim has a steep learning curve, so why would you choose it over something simple and basic, like Nano? The reason is that once you start to overcome that curve, you will find that Vim is incredibly powerful and easy to use.
+
+This module will take you through the very basics of Vim. By the end of the module you will be able to use Vim to do basic text editing.
+
+Whenever you're editing files from the terminal, you can choose from a range of text editors: Vim, Nano, Pico, Emacs, etc. It's no secret that Vim has a steep learning curve, so why would you choose it over something simple and basic, like Nano? The reason is that once you start to overcome that curve, you will find that Vim is incredibly powerful and easy to use.
+
+Additionally, you will find that the navigation keybinds you learn to use in Vim, also work in a surprisingly large number of other tools, from command-line programs, such as less and journalctl, to browser navigation tools, such as Vimium, to window managers, such as i3. By learning these shortcuts, you will unlock a whole new world of fast and convenient navigation.
+
+So, without further ado, let's get you over that curve by starting with the basics of file editing.
+
+Your First File
+Funnily enough, probably the number one question that is asked about Vim is "How do I get out of this thing?" In this objective, you will learn how to open and exit Vim, and how to do so with or without saving the changes to the file.
+
+To open up a new file named first.txt in vim, simply enter the command:
+
+vim first.txt
+Since the file is new and hasn't been saved, it doesn't exist on the hard drive yet.
+
+Note: Instead, there is a file called .first.txt.swp. This is a temporary file that is created when you enter Vim and deleted when you exit Vim. However, if your connection drops or you are in any other way kicked out of Vim without saving, the temporary file is not deleted. That way, your work isn't lost, and Vim will ask you if it should be restored the next time you edit the file.
+
+To save the file to the hard drive, you can type the command :w (write) and press Enter in Vim. You will get a message at the bottom notifying you that the file has been written.
+
+Then, to exit Vim, type the command :q (quit). And that's it! You have written your first file using Vim!
+
+A helpful tip — most commands can be combined in Vim. It's one reason why it's so powerful. In the future, you may simply type :wq to combine the :w and :q commands.
+
+Vim will not let you exit if you have unsaved changes. If you wish to exit anyway, you can force Vim to quit using the command :q!. Similarly, if the file's permissions are read-only and you want to force Vim to write to it anyway, then :w! will do that for you.
+
+Basic Editing
+Now that you know how to enter and leave, how about actually doing some editing with your text editor, eh?
+
+You've been given a sample file to edit, at /home/student/samples/math.txt. Open it up with Vim. You will find a math puzzle there, though not a very difficult one. Your goal is to replace the ? symbols with the correct numbers, so that the equation is correct.
+
+To accomplish this goal, you will need to be able to do two things:
+
+Navigate the file
+Edit the file
+If you mess anything up, then no worries! Backups of the samples are at /var/backups/samples. Just copy the backup to /home/student/samples/ and try again.
+
+Navigating
+The most basic navigation keys in Vim are:
+
+h: Left
+j: Down
+k: Up
+l: Right
+Now, it's true, the layout of these keys is different from the layout of the arrow keys you're used to. And it's true, it may seem alien at first. But I promise you, with just a little bit of practice and patience, this layout will become familiar and easy to use.
+
+"But why not just use the arrow keys?", you might be asking. Well, that's because there is a significant benefit to not using them. The hjkl keys are much closer to the center of the keyboard and therefore much faster to use. You will be using these basic navigation keys constantly, so it would be a great hassle to move your hand to the arrow keys every time.
+
+Try navigating around in the file a bit. Just remember — you don't have to memorize the keys, you just have to use them until they become ingrained in your muscle memory.
+
+Editing
+Next up, it's time to put your navigation skills to use by combining them with insert mode.
+
+So far, you have been using Vim in normal mode for navigating, saving and quitting the program. If you want to type text, however, you must enter insert mode. You can do this by pressing the i key.
+
+In insert mode, you can type text like you do normally. Once you're done making your desired changes, you can exit insert mode using the ESC key, and navigate to a different place you wish to edit.
+
+"But why would I exit insert mode to navigate to a different place? I can navigate in insert mode using the arrow keys!" Well, you're correct that right now, that may seem faster. However, once you've advanced further in this Vim series, you'll be zooming around in the text editor at lightning speeds. To use the more advanced navigation and editing shortcuts you have to be in normal mode, so it's good to get into the habit of switching back to normal mode after each change.
+
+To complete this objective, you have to edit the math.txt file and replace the ? symbols with the correct number, so that each equation is correct.
+
+To accomplish this, use the previously learned hjkl navigation keys, insert mode and the following shortcuts:
+
+i: Stands for "insert". Enter insert mode at the current cursor position.
+a: Stands for "append". Enter insert mode after the current cursor position.
+
+Deleting
+Now that you have basic typing and navigation skills, it's time to add some basic larger-scale editing skills to the mix, such as bulk deleting and copy-pasting. To that end, you will learn how to use the visual mode.
+
+Visual mode can be entered by typing the v command in normal mode. It allows you to highlight text. You can still use all the navigation shortcuts in visual mode, such as hjkl.
+
+One of the common uses of visual mode is to highlight and delete text. Pressing the d key will delete all the highlighted text and send you back to normal mode.
+
+In the samples directory there is a file calleddelete.txt. Edit the file to remove all the text blocks that consist of the word "delete". Don't delete anything else.
+
+To make this process a bit quicker, you might benefit from knowing some more navigation commands:
+
+$: Go the the end of the current line. If you know regex, this should be easy to remember. $ is the symbol for the end of the line in regex, too!
+0: Go to the beginning of the current line. The ^ symbol works too (just like in regex), but typing 0 is quicker, so that's what most people use.
+You can use these commands in both normal mode and visual mode. Try to use them during the next exercise, they're some of the most useful navigation commands you'll learn!
+
+Copy and Paste
+Only one more skill to go in this module, and that is copy-pasting. Since you already know how to delete, this should be relatively easy. Highlight some text. Then, instead of using the d command to delete, use the y (yank) command to copy text to the Vim clipboard. Then you can use the p command to paste text from the clipboard.
+
+Note: Vim clipboard is separate from your system clipboard. If you want to paste text from your system clipboard into Vim, you must enter insert mode and press CTRL+SHIFT+v.
+
+Additionally, we didn't mention in the previous objective that the d command also puts the deleted text onto the Vim clipboard. Therefore, you can use the d command to cut text.
+
+You have another file, copy.txt, in which you must copy and cut text according to the instructions. Each instruction starts with a # symbol. You must copy the sections that consist of the word "copy" and cut the sections that consist of the word "cut". You must paste the sections below according to the instructions.
+
 ### Introduction to OSI Networking Model
 
 ### Command Injection: Find & Exploit (PHP)
