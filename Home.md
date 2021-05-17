@@ -1554,6 +1554,272 @@ https://www.hybrid-analysis.com/
 
 ### Nmap: Basics
 
+Nmap, also known as network mapper, is a free and open-source security tool widely known for its powerful network discovery, enumeration and security auditing abilities.
+
+In this module, you will learn the basics of Nmap, including:
+
+how to find online hosts on your network;
+how to detect open ports and listening services;
+how to fingerprint hosts based on running services;
+how to use Nmap's scripts.
+
+LEARNING OUTCOMES
+
+Knows how to find online hosts on a network.
+Knows how to detect open ports and listening services.
+Knows how to fingerprint hosts based on running services.
+Knows how to use Nmap's scripts.
+
+Nmap, also known as network mapper, is a free and open-source security tool widely known for its powerful network discovery, enumeration and security auditing abilities. Network administrators utilize Nmap to establish a network map and get more information about what’s going on inside the network: which hosts are online, what ports are open, which services are o ered, and more.
+However, Nmap has evolved to become more than just a port-scanning tool - it’s also used for service monitoring, vulnerability detection and exploitation just to name a few.
+Installation
+The quickest way to get up and running is by installing Nmap through the APT package manager:
+  sudo apt install nmap
+Target speci cation
+Before we jump into network scanning, it’s important to de ne and understand the methods that can be used to specify which targets to scan. The simplest way is specifying only one host, without any additional parameters:
+  nmap scanme.nmap.org
+Multiple hosts can be speci ed in subnet or IP range, either from the command line or a  le:
+  nmap 192.168.1.0/24 # Scan a whole subnet
+  nmap 192.168.2.100-200 # Scan IP range
+  nmap 192.168.1.0/24 192.168.2.100-200 # Same as both of the above
+  nmap -iL targets.txt # Scan all IP addresses in text file
+
+It’s also possible to exclude IP addresses from the scan:
+  nmap --exclude 192.168.6.1.1 192.168.1.0/24 # Can also be subnet or
+  nmap --excludefile targets.txt 192.168.1.0/24 # Exclude hosts present
+
+Host discovery
+Nmap optimizes port scan speed by  rst checking if the target is online before attempting to scan any ports. This is called host discovery or ping scanning and is enabled in every scan by default.
+To determine target availability, Nmap sends an ICMP echo request (ping), ICMP timestamp request and probes TCP ports 80 and 443. In local networks, only ARP requests are utilized for host discovery.
+Running a host-discovery-only scan is possible in case we only want to see which hosts are online:
+  nmap -sn 192.168.1.0/24
+It’s often the case that hosts are con gured to reject ICMP packets, in which case no ports are scanned as the target is seen as o ine. In this case, we can make use of the pingless scan to skip host discovery and jump straight into port scanning:
+  nmap -Pn 192.168.6.1
+Another great feature of Nmap is operating system detection, which is enabled with the -O  ag:
+  nmap -O 192.168.6.1
+Note that OS detection results are not 100% accurate and may vary depending on what and how many services have been exposed. It’s always best to analyze port scan results and manually determine the OS being used.
+Port scanning
+Nmap will by default scan only the most common 1,000 TCP ports of any given target, so it’s common to make use of the -p  ag to specify which ports to scan:
+  nmap -p 80 scanme.nmap.org # Scan only port 80
+  nmap -p- scanme.nmap.org # Scan all 65535 ports
+  nmap -p 1-100, 445 scanme.nmap.org # Scan ports 1 to 100 and 445
+However, keep in mind that this will only scan TCP ports and no network scan is complete without a UDP port scan, which we can enable with the -sU  ag:
+  nmap -sU scanme.nmap.org
+
+Pro tip: use --open to omit closed ports.
+For an even quicker scan we can enable the fast scan mode, which scans only the 100
+most common ports:
+  nmap -F scanme.nmap.org
+Nmap recognizes six port states:
+open - an application is listening on this port and actively accepting connections; closed - the port is reachable and responds to Nmap’s packets, but there is no application listening;
+ ltered - Nmap was unable to reach the target port and as a result, couldn’t determine if the port is open. This occurs when a  rewall or another network device is dropping the packets before they reach the target;
+un ltered - Nmap was able to reach the port but couldn’t determine if it’s open or closed;
+open| ltered - Nmap was unable to determine if the port is open or  ltered; closed| ltered - Occurs only in IP ID idle scan when Nmap is unable to determine if a port is closed or  ltered.
+Service and version detection
+Well-known and popular services are assigned default port numbers by The Internet Assigned Numbers Authority (IANA), in order to establish standards and avoid interfering port numbers.
+Nmap determines which service is running on a port via its nmap-services registry  le containing well-known services and their corresponding port numbers, originally based on IANA’s port list but with minor modi cations:
+  # Fields in this file are: Service name, portnum/protocol, open-frequ
+ftp     21/sctp 0.000000
+ftp     21/tcp  0.197667
+ftp     21/udp  0.004844
+ssh     22/sctp 0.000000
+ssh     22/tcp  0.182286
+ssh     22/udp  0.003905
+telnet  23/tcp  0.221265
+telnet  23/udp  0.006211
+[output omitted]
+# File Transfer [Control] | File Tran
+# File Transfer [Control]
+# File Transfer [Control]
+# Secure Shell Login | The Secure She
+# Secure Shell Login
+# Secure Shell Login
+As a result, port scan results may be misleading as an SSH server may easily be con gured to listen on port 80/tcp instead of 22/tcp and showing up as HTTP. For more accurate results the service and version detection scan may be enabled with the -sV  ag:
+  nmap -sV <target>
+
+Nmap is now instructed to communicate with the service directly and retrieve more information about the running service and its version (also known as banner grabbing):
+  PORT   STATE SERVICE VERSION
+  22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; p
+  80/tcp open  http    nginx 1.14.0 (Ubuntu)
+Service and version detection scans take much longer to complete but o er more detailed and accurate information about the service.
+TCP SYN Scan
+Nmap o ers various port scanning techniques, each of which di er in functionality and what they’re used for. Understanding how the default TCP SYN scan technique works goes a long way towards being able to use and understand other techniques.
+TCP SYN scan is based on the TCP 3-way handshake used to establish a connection between client and server. The client initiates the handshake by sending a SYN packet to the server, if the server responds with SYN/ACK, the client responds back with ACK - at which point the handshake is complete and the connection is established.
+
+client--SYN--wall-->server
+client<--SYN/ACK--wall--server
+client--ACK--wall-->server
+
+In TCP SYN scanning, Nmap initiates a 3-way handshake but interrupts the handshake when the server responds with SYN/ACK. This is because Nmap already got a con rmation that the port is reachable when the server replied with SYN/ACK, and there is no need to establish a full connection.
+Nmap reports a port as  ltered if there is no response from the server after sending a SYN packet, which is most likely due to the  rewall dropping the packet.
+
+client==SYN==>wall  server
+
+The server responds with an RST (reset) packet if there is no application listening on the requested port. A reset packet may also be indicative of a  rewall con gured to reject packets and respond with an RST packet, even though there is an application
+
+client--SYN--wall-->server
+client<==RST==wall==server
+
+Nmap Scripting Engine
+The Nmap Scripting Engine (NSE) is a powerful Nmap feature that allows users to write, execute and share Nmap scripts written to automate various tasks, such as:
+Network discovery
+More sophisticated version detection Vulnerability detection
+Backdoor detection
+Vulnerability exploitation
+Without going into details, it’s worth mentioning that NSE supports four types of scripts depending on which phase they run in and that each NSE script belongs to at least one category - which you can read about [here](https://nmap.org/book/nse-usage.html).
+Nmap ships with over 500 [NSE scripts](https://github.com/nmap/nmap/tree/master/scripts) in a default installation, ready for use. An interesting one seems to be the ssh-auth-methods script. We can guess what it does from its name, but before running it against a target it’s good practice to use the help command to check what the script does, which category it belongs to and how it behaves:
+  root@kali:~# nmap --script-help=ssh-auth-methods
+  ssh-auth-methods
+  Categories: auth intrusive
+  https://nmap.org/nsedoc/scripts/ssh-auth-methods.html
+    Returns authentication methods that a SSH server supports.
+    This is in the "intrusive" category because it starts an authentica
+    username which may be invalid. The abandoned connection will likely
+The script will connect to an SSH server and check what authentication methods it accepts. This is a very useful script to ensure that the servers in your network aren’t accepting password authentication when you only want to support key-based authentication. Let’s run that against an SSH server:
+  root@kali:~# nmap --script=ssh-auth-methods -p 22 scanme.nmap.org
+  PORT   STATE SERVICE
+  22/tcp open  ssh
+  | ssh-auth-methods:
+  |   Supported authentication methods:
+  |     publickey
+|_ password
+Script output shows that the target SSH server accepts both public key and password authentication.
+And of course, since it’s Nmap, we can already guess there’s powerful  exibility and about a million ways we can specify the scripts, but let’s cover the most important methods:
+  # Load all scripts in discovery and safe category
+  nmap --script discovery,safe <target>
+  # Load all scripts with names starting with ftp-
+  nmap --script "ftp-*" <target>
+  # Load all scripts not belonging in exploit category
+  nmap --script "not exploit" <target>
+
+Scan Reports
+It’s good practice to save and export all scan results so that they are accessible later and also parsable by a 3rd party software. Nmap supports three major formats when it comes to exporting results:
+  nmap -oN results scanme.nmap.org # Normal format
+  nmap -oX results scanme.nmap.org # XML format
+  nmap -oG results scanme.nmap.org # Grep-able format
+  nmap -oA results scanme.nmap.org # All of the above
+Conclusion
+Knowing how to operate Nmap is essential as it gives you more insight on what’s going on inside your network and allows you to monitor di erent services or even regularly check for security miscon gurations and/or vulnerabilities. Logging scan results is as important as regularly checking your network with Nmap - one doesn’t work without the other!
+
+```terminal
+root@kali:~# nmap
+Nmap 7.91 ( https://nmap.org )
+Usage: nmap [Scan Type(s)] [Options] {target specification}
+TARGET SPECIFICATION:
+  Can pass hostnames, IP addresses, networks, etc.
+  Ex: scanme.nmap.org, microsoft.com/24, 192.168.0.1; 10.0.0-255.1-254
+  -iL <inputfilename>: Input from list of hosts/networks
+  -iR <num hosts>: Choose random targets
+  --exclude <host1[,host2][,host3],...>: Exclude hosts/networks
+  --excludefile <exclude_file>: Exclude list from file
+HOST DISCOVERY:
+  -sL: List Scan - simply list targets to scan
+  -sn: Ping Scan - disable port scan
+  -Pn: Treat all hosts as online -- skip host discovery
+  -PS/PA/PU/PY[portlist]: TCP SYN/ACK, UDP or SCTP discovery to given ports
+  -PE/PP/PM: ICMP echo, timestamp, and netmask request discovery probes
+  -PO[protocol list]: IP Protocol Ping
+  -n/-R: Never do DNS resolution/Always resolve [default: sometimes]
+  --dns-servers <serv1[,serv2],...>: Specify custom DNS servers
+  --system-dns: Use OS's DNS resolver
+  --traceroute: Trace hop path to each host
+SCAN TECHNIQUES:
+  -sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans
+  -sU: UDP Scan
+  -sN/sF/sX: TCP Null, FIN, and Xmas scans
+  --scanflags <flags>: Customize TCP scan flags
+  -sI <zombie host[:probeport]>: Idle scan
+  -sY/sZ: SCTP INIT/COOKIE-ECHO scans
+  -sO: IP protocol scan
+  -b <FTP relay host>: FTP bounce scan
+PORT SPECIFICATION AND SCAN ORDER:
+  -p <port ranges>: Only scan specified ports
+    Ex: -p22; -p1-65535; -p U:53,111,137,T:21-25,80,139,8080,S:9
+  --exclude-ports <port ranges>: Exclude the specified ports from scanning
+  -F: Fast mode - Scan fewer ports than the default scan
+  -r: Scan ports consecutively - don't randomize
+  --top-ports <number>: Scan <number> most common ports
+  --port-ratio <ratio>: Scan ports more common than <ratio>
+SERVICE/VERSION DETECTION:
+  -sV: Probe open ports to determine service/version info
+  --version-intensity <level>: Set from 0 (light) to 9 (try all probes)
+  --version-light: Limit to most likely probes (intensity 2)
+  --version-all: Try every single probe (intensity 9)
+  --version-trace: Show detailed version scan activity (for debugging)
+SCRIPT SCAN:
+  -sC: equivalent to --script=default
+  --script=<Lua scripts>: <Lua scripts> is a comma separated list of
+           directories, script-files or script-categories
+  --script-args=<n1=v1,[n2=v2,...]>: provide arguments to scripts
+  --script-args-file=filename: provide NSE script args in a file
+  --script-trace: Show all data sent and received
+  --script-updatedb: Update the script database.
+  --script-help=<Lua scripts>: Show help about scripts.
+           <Lua scripts> is a comma-separated list of script-files or
+           script-categories.
+OS DETECTION:
+  -O: Enable OS detection
+  --osscan-limit: Limit OS detection to promising targets
+  --osscan-guess: Guess OS more aggressively
+TIMING AND PERFORMANCE:
+  Options which take <time> are in seconds, or append 'ms' (milliseconds),
+  's' (seconds), 'm' (minutes), or 'h' (hours) to the value (e.g. 30m).
+  -T<0-5>: Set timing template (higher is faster)
+  --min-hostgroup/max-hostgroup <size>: Parallel host scan group sizes
+  --min-parallelism/max-parallelism <numprobes>: Probe parallelization
+  --min-rtt-timeout/max-rtt-timeout/initial-rtt-timeout <time>: Specifies
+      probe round trip time.
+  --max-retries <tries>: Caps number of port scan probe retransmissions.
+  --host-timeout <time>: Give up on target after this long
+  --scan-delay/--max-scan-delay <time>: Adjust delay between probes
+  --min-rate <number>: Send packets no slower than <number> per second
+  --max-rate <number>: Send packets no faster than <number> per second
+FIREWALL/IDS EVASION AND SPOOFING:
+  -f; --mtu <val>: fragment packets (optionally w/given MTU)
+  -D <decoy1,decoy2[,ME],...>: Cloak a scan with decoys
+  -S <IP_Address>: Spoof source address
+  -e <iface>: Use specified interface
+  -g/--source-port <portnum>: Use given port number
+  --proxies <url1,[url2],...>: Relay connections through HTTP/SOCKS4 proxies
+  --data <hex string>: Append a custom payload to sent packets
+  --data-string <string>: Append a custom ASCII string to sent packets
+  --data-length <num>: Append random data to sent packets
+  --ip-options <options>: Send packets with specified ip options
+  --ttl <val>: Set IP time-to-live field
+  --spoof-mac <mac address/prefix/vendor name>: Spoof your MAC address
+  --badsum: Send packets with a bogus TCP/UDP/SCTP checksum
+OUTPUT:
+  -oN/-oX/-oS/-oG <file>: Output scan in normal, XML, s|<rIpt kIddi3,
+     and Grepable format, respectively, to the given filename.
+  -oA <basename>: Output in the three major formats at once
+  -v: Increase verbosity level (use -vv or more for greater effect)
+  -d: Increase debugging level (use -dd or more for greater effect)
+  --reason: Display the reason a port is in a particular state
+  --open: Only show open (or possibly open) ports
+  --packet-trace: Show all packets sent and received
+  --iflist: Print host interfaces and routes (for debugging)
+  --append-output: Append to rather than clobber specified output files
+  --resume <filename>: Resume an aborted scan
+  --stylesheet <path/URL>: XSL stylesheet to transform XML output to HTML
+  --webxml: Reference stylesheet from Nmap.Org for more portable XML
+  --no-stylesheet: Prevent associating of XSL stylesheet w/XML output
+MISC:
+  -6: Enable IPv6 scanning
+  -A: Enable OS detection, version detection, script scanning, and traceroute
+  --datadir <dirname>: Specify custom Nmap data file location
+  --send-eth/--send-ip: Send using raw ethernet frames or IP packets
+  --privileged: Assume that the user is fully privileged
+  --unprivileged: Assume the user lacks raw socket privileges
+  -V: Print version number
+  -h: Print this help summary page.
+EXAMPLES:
+  nmap -v -A scanme.nmap.org
+  nmap -v -sn 192.168.0.0/16 10.0.0.0/8
+  nmap -v -iR 10000 -Pn -p 80
+SEE THE MAN PAGE (https://nmap.org/book/man.html) FOR MORE OPTIONS AND EXAMPLES
+root@kali:~# ^C
+```
+
 ### Firewall Overview
 
 ### PCAP Forensics: Wireshark
