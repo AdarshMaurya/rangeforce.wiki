@@ -121,7 +121,7 @@ Throughout the steps in this objective, you may have noticed that each line in t
 The general format of this prompt is:
 
 username@hostname:path $
-As you continue through this module, take note of how these values change. You will sometimes see the current path indicated as a ~ which is just an alias value for the current user's home directory.
+As you continue through this module, take note of how these values change. You will sometimes see the current path indicated as a  which is just an alias value for the current user's home directory.
 
 User Permissions
 A regular unprivileged user on Linux can read most files and execute existing applications, but is generally prevented from making system-wide changes or altering files owned by other users. This is a security measure to guarantee that a regular user will not harm the system files or files from other users.
@@ -185,7 +185,7 @@ $ : The dollar sign matches the end of the string. The opposite of the ^. Exampl
 {}: The braces are used when you want to specify the number of times the preceding character should appear. Writing a single number within braces will match the strings that contain the preceding character or pattern that exact amount of times. Braces can also include ranges. If you want a string that contains 4 to 8 characters, you can use {4,8} to validate it.
 
 
-### Cloud Security - Shared Responsibility 
+### Cloud Security - Shared Responsibility
 Understand the public cloud shared responsibility model. Understand what portions of the shared responsibility model fall on either party of the model.
 
 Shared responsibility in the public cloud realm is an incredibly important, yet often overlooked model of responsibility that falls on the organization using the public cloud. Part of the shared responsibility model is the information security measures that must be in place in order to meet the terms and conditions of the public cloud.
@@ -491,15 +491,15 @@ MicroK8s has its own version of kubectl for interacting with Kubernetes. So, dev
 
 In order to prevent conflicts with any existing installs of kubectl, MicroK8s uses a namespaced kubectl command.
 
-To configure an alias for the kubectl command, simply append the following line to ~/.bash_aliases:
+To configure an alias for the kubectl command, simply append the following line to home/.bash_aliases:
 
 alias kubectl=microk8s.kubectl
 Enabling kubectl Autocompletion
 kubectl autocompletion can save you a lot of typing and can help you format your commands.
 
-To configure kubectl bash completion, a developer needs to append to ~/.bashrc like this:
+To configure kubectl bash completion, a developer needs to append to home/.bashrc like this:
 
-echo "source <(kubectl completion bash)" >> ~/.bashrc
+echo "source <(kubectl completion bash)" >> home/.bashrc
 Kubernetes Run, Create and Apply
 Run, Create and Apply are the most common command line tools to interact with Kubernetes. But there are lots of options with Kubernetes and there are lots of ways to do the same thing. That’s because Kubernetes, unlike some of the Docker tools, comes very unopinionated and allows you to do things in various ways to fit your workflow and your team’s preference. The challenge with that is often knowing what to do. So, that requires a little more investment in learning the tools and here you will be able to achieve that.
 
@@ -653,7 +653,7 @@ Next, you can run help to see the help menu. This will show you the list of all 
 
 Note: You can use the ctrl + shift + f combination to find a string inside the terminal data.
 
-Correct	
+Correct
 Which command gets the value of a global variable?
 
 getg
@@ -757,7 +757,7 @@ Let's begin
 You are logged into a Kali Linux machine with Undercover Mode enabled.
 
 To begin, you need to activate the impacket virtual environment.
-Change the directory to ~/impacket and activate the impacket virtual environment: source impacket/bin/activate.
+Change the directory to home/impacket and activate the impacket virtual environment: source impacket/bin/activate.
 
 Now you are ready to run the exploit.
 Change Directory to examples/CVE-2020-1472 where you'll find cve-2020-1472-exploit.py To run the exploit execute it as shown here:
@@ -840,19 +840,19 @@ Looking at the source code for the command injection page shows what is going on
 $target = $_REQUEST[ 'ip' ];
 $cmd = shell_exec( 'ping -c 4 ' . $target );
 echo '<pre>'.$cmd.'</pre>';
-The value of the ip field is formatted and passed to a function called shell_exec and the output from that command is returned as part of the HTML encapsulated in <pre> tags.
+The value of the ip field is formatted and passed to a function called shell_exec and the output from that command is returned as part of the HTML encapsulated in pre tags.
 
 SQL Input
 Similar to dynamic command execution, websites often want to run queries against databases that are determined at page load time and thus must be executed based on variables.
 
 The source code shows what is happening after you hit submit. Here are the key lines:
 
-    // Get input
-    $id = $_REQUEST[ 'id' ];
-    // Check database
-    $query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
-    $result = mysqli_query($GLOBALS["___mysqli_ston"],  $query ) 
-       or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
+// Get input
+$id = $_REQUEST[ 'id' ];
+// Check database
+$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
+$result = mysqli_query($GLOBALS["___mysqli_ston"],  $query )
+or die( '<pre>' . ((is_object($GLOBALS["___mysqli_ston"])) ? mysqli_error($GLOBALS["___mysqli_ston"]) : (($___mysqli_res = mysqli_connect_error()) ? $___mysqli_res : false)) . '</pre>' );
 
 
 Similar to command injection, the user input from the id field is being passed to an internal function, this time mysqli_query. After this, the results are being parsed and formatted to display as part of the web page.
@@ -877,9 +877,9 @@ $target = $_REQUEST["ip"];
 $octet = explode(".", $target); // Split the IP into 4 octects
 // Only execute IF each octet is an integer and there are exactly 4 of them
 if ((is_numeric($octet[0])) && (is_numeric($octet[1])) && (is_numeric($octet[2])) && (is_numeric($octet[3])) && (sizeof($octet) == 4)  ) {
-  // If the check passed, reassemble the IP address and execute
-  $target = $octet[0].'.'.$octet[1].'.'.$octet[2].'.'.$octet[3];
-  $cmd = shell_exec( 'ping  -c 3 ' . $target );
+// If the check passed, reassemble the IP address and execute
+$target = $octet[0].'.'.$octet[1].'.'.$octet[2].'.'.$octet[3];
+$cmd = shell_exec( 'ping  -c 3 ' . $target );
 }
 ```
 Can you determine a way to bypass the above function?
@@ -919,17 +919,17 @@ If you must take user elements, here is an example where the mysql_real_escape_s
 $id = $_GET['id'];
 $id = stripslashes($id);
 $id = mysql_real_escape_string($id);
-    if (is_numeric($id)){
-        $getid = "SELECT first_name, last_name FROM users WHERE user_id = '$id'";
-    ...
+if (is_numeric($id)){
+$getid = "SELECT first_name, last_name FROM users WHERE user_id = '$id'";
+...
 ```
 Depending on your web programming language, similar functions will be available.
 
 Which of the following best describes the common vulnerability of injection seen in this module?
 
- Data from a user interpreted as code. [x]
- User able to execute commands.
- Bad coding practices.
+Data from a user interpreted as code. [x]
+User able to execute commands.
+Bad coding practices.
 
 ### Vim Usage: Beginner
 
@@ -1250,9 +1250,9 @@ First you need to think of all the ways your server and the outside world can co
 To find a vulnerable form all you need to do is try a bash command in all of the inputs (just like XSS). For example ls; should list all less in whatever directory the webapp is at (Windows servers have different commands, like dir &). Depending on what command is executed in the server you may need to adjust the testing command to ; ls;. Sometimes even when the input is vulnerable you wont know it, because even though the command executes the server doesn’t reveal the results. In this case you could try pinging your server (; ping -c 4 172.521.43.11;) and checking your logs to see if the ping reaches your server.
 Example vulnerability
 The most obvious form that may be vulnerable is one that clearly executes some system command on the server. Take for example this pinging service. Enter an IP and it’ll ping 4 times and give you the results.
- 
+
 Command Injection Basics – RangeForce
-  The format of the returned (red) text sure looks like something from a Linux terminal. If you’re familiar with Unix Bash you’ll recognize this as the ping command which works just by supplying the IP: ping 104.244.42.1. In fact, that’s exactly what the server does in this case.
+The format of the returned (red) text sure looks like something from a Linux terminal. If you’re familiar with Unix Bash you’ll recognize this as the ping command which works just by supplying the IP: ping 104.244.42.1. In fact, that’s exactly what the server does in this case.
 Not all vulnerabilities are so obvious though. Usually the input doesn’t look strange at all.
 Here you can upload a le or add an url directing to a le to update your prole image. What you don’t see is that in the background a command called convert is used to crop your image from a rectangle to a circle. To end this kind of a vulnerability you can insert a command separated by semicolons;
 
@@ -1270,30 +1270,30 @@ Well obviously this is the perfect protection, but not exactly plausible in ever
 Validate user input
 If there is no way around executing system commands then you need to make sure the user has not written any malicious code into a form eld. The easiest way is to just check for suspicious symbols like ; and #. This is called blacklisting. To be really sure however you’ll need to instead make sure what kind of strings are allowed and whitelist the symbols. For example if your command accepts a lename then you need to whitelist letters, numbers and the dot ..
 Here’s a PHP example with Regex where a user can delete a le:
-  if (preg_match('/^[a-zA-Z0-9]+\.[a-z]{1,5}$/g', $filename)) {
-          exec('rm {$filename}'); // is filename so execute command
-  } else {
-          throw new Exception('Not a filename');
+if (preg_match('/^[a-zA-Z0-9]+\.[a-z]{1,5}$/g', $filename)) {
+exec('rm {$filename}'); // is filename so execute command
+} else {
+throw new Exception('Not a filename');
 }
- exec("convert {$_GET['filename']} -crop 200x200 {$newname}");
- a; pwd; -crop 200x200 {$newname}
+exec("convert {$_GET['filename']} -crop 200x200 {$newname}");
+a; pwd; -crop 200x200 {$newname}
 https://materials.rangeforce.com/tutorial/2017/02/23/Command-Injection/
 3/5
 a; pwd;
 convert
-  
+
 16/05/2021 Command Injection Basics – RangeForce
 Whitelisting lenames and URLs might turn out neigh to impossible with a simple regular expression. File names and URLs can contain valid characters which the reg- ex will match against and block.
 The next example is vulnerable, as it does no sanitation of user input. The user can insert any malicious code that he can come up with and PHP will execute it on the server.
-  if (!empty($_POST['uri'])){
-          $newfile = 'uploads/users/'.end(explode('/', $_POST['uri']))
-          exec("wget -O {$newfile} {$_POST['uri']}", $o, $r);
-          $errors = array_merge($errors, $o);
+if (!empty($_POST['uri'])){
+$newfile = 'uploads/users/'.end(explode('/', $_POST['uri']))
+exec("wget -O {$newfile} {$_POST['uri']}", $o, $r);
+$errors = array_merge($errors, $o);
 }
 A quick x for this can be the usage of escapeshellarg() method, that will add single quotes around all the user input. This approach is acceptable but not always the best.
 As an additional precaution the developer should be aware of is that sometimes he needs to be get additional parameters from the website dynamically. A good example here is ImageMagick, which does image manipulation. The next example is the path shown to the enduser after something unexpected was encountered. Additionally to the lename, the address is indicating acceptance of additonal arguments - x and y, which the user is able to change.
-  ../?page=profile_image&id=6&filename=uploads%2Fusers%2F
-  image_1_520x347.JPG&x=0&y=0
+../?page=profile_image&id=6&filename=uploads%2Fusers%2F
+image_1_520x347.JPG&x=0&y=0
 In this case the code must sanitize also the arguments to allow just integer values to be passed and bail on anything else.
 Code review
 Regex can get complicated so make sure you have a teammate or coworker review your code and if possible have a tester try their tricks and hacks on it too.
@@ -1314,7 +1314,7 @@ First of all, if you don’t already have Apache on your machine, you’ll obvio
 
 sudo apt update
 sudo apt install apache2
-Running these commands will automatically install all the required packages for you. If you made it through the installation process without encountering any errors, your server should be ready. To test its readiness, use your browser to go to this site: http://LOCALHOST or http://YOUR_IP_ADDRESS. 
+Running these commands will automatically install all the required packages for you. If you made it through the installation process without encountering any errors, your server should be ready. To test its readiness, use your browser to go to this site: http://LOCALHOST or http://YOUR_IP_ADDRESS.
 
 Important Files And Directories
 Now that you have Apache installed, let’s review some of the more important files and directories of an Apache server!
@@ -1353,9 +1353,9 @@ sudo touch /var/www/mysite.com/index.html
 The contents of that index file could be as simple as the following:
 ```html
 <html>
-   <body>
-       <h1>This is your index page :) </h1>
-   </body>
+<body>
+<h1>This is your index page :) </h1>
+</body>
 </html>
 ```
 For Apache to serve your content, it will need configuration files for this specific domain. So you need to create a configuration file named “YOUR_DOMAIN.conf” in the “sites-available” directory. You can do so using the following command:
@@ -1364,11 +1364,11 @@ sudo touch /etc/apache2/sites-available/mysite.com.conf
 Apache comes with a default configuration file located at /etc/apache2/sites-available/000-default.conf. You can copy the contents over and make modifications as necessary.
 
 <VirtualHost *:80>
-   ServerAdmin admin@mysite.com
-   ServerName mysite.com
-   DocumentRoot /var/www/mysite.com
-   ErrorLog ${APACHE_LOG_DIR}/error.log
-   CustomLog ${APACHE_LOG_DIR}/access.log combined
+ServerAdmin admin@mysite.com
+ServerName mysite.com
+DocumentRoot /var/www/mysite.com
+ErrorLog ${APACHE_LOG_DIR}/error.log
+CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 The “DocumentRoot” line specifies the location of the web content used for this site. The “ServerName” line specifies what users should type in the address bar to reach your site. Finally, you should put your email address in the “ServerAdmin” line so that your users will have someone to contact when they experience issues with the site. Now you are all done configuring your site! Simple, right? When your site is ready, you can enable it by running:
 
@@ -1450,16 +1450,16 @@ Let’s take a look at the below example. (Example is taken from YARA’s offici
 
 rule silent_banker : banker
 {
-   meta:
-       description = "This is just an example"
-       threat_level = 3
-       in_the_wild = true
-   strings:
-       $a = {6A 40 68 00 30 00 00 6A 14 8D 91}
-       $b = {8D 4D B0 2B C1 83 C0 27 99 6A 4E 59 F7 F9}
-       $c = "UVODFRYSIHLNWPEJXQZAKCBGMT"
-   condition:
-       $a or $b or $c
+meta:
+description = "This is just an example"
+threat_level = 3
+in_the_wild = true
+strings:
+$a = {6A 40 68 00 30 00 00 6A 14 8D 91}
+$b = {8D 4D B0 2B C1 83 C0 27 99 6A 4E 59 F7 F9}
+$c = "UVODFRYSIHLNWPEJXQZAKCBGMT"
+condition:
+$a or $b or $c
 }
 This above rule tells YARA that any file that contains one of the following strings:
 
@@ -1476,76 +1476,46 @@ YARA is multiplatform and supports both Windows and Unix based systems. You can 
 For a complete guide for installing YARA on different platforms and installing the Python extension, please refer to the official documentation [here](https://yara.readthedocs.io/en/latest/gettingstarted.html#compiling-and-installing-yara). Let’s go through how to install YARA from the source tarball in this article.
 
 First, download the dependencies that YARA needs. You’ll need automake, autoconf, libtool, make, gcc, and pkg-config.
-
 sudo apt-get install automake libtool make gcc pkg-config autoconf libssl-dev libmagic-dev
-
 Next, download the tarball for the latest version of YARA, and get it prepared for compilation:
 
 tar -zxf v<version>.tar.gz
-
 cd yara-<version>
-
 ./bootstrap.sh
-
 Next, compile and install YARA:
-
 ./configure --with-crypto --enable-magic
-
 make
-
 sudo make install
-
 Update shared libraries:
-
 sudo ldconfig
-
 At last, check that everything is installed correctly by running the test cases:
-
 make check
 
 Getting a Set of Rules to use
 While you could write your own rules, there are plenty of well-defined YARA rules files available for download on Github.
-
 For example, you can find a list of already-written YARA rules in the awesome-yara repository:
-
 InQuest/awesome-yara - https://github.com/InQuest/awesome-yara
-
 Besides analyzing malware, YARA can also be used to analyze the nature of files and classify file contents. The yara-forensics repository contains rules for determining file types by detecting magic bytes.
-
 Xumeiquer/yara-forensics - https://github.com/Xumeiquer/yara-forensics
-
 You can simply go to these repositories, find the rules that scan for the signatures that you are looking for and use that file as your YARA command input. You can download a rules file host on Github by using the command:
 
 curl -o FILENAME LINK_TO_FILE
-
 Where FILENAME is the local file name that the downloaded file is going to be saved as, and the LINK_TO_FILE is the address of the file online.
 
 Downloading a specific rule file
 For example, let’s say you want to use VirusTotal’s sample.rules- https://github.com/VirusTotal/yara/blob/master/sample.rules
-
 Simply run the command below to download a copy to your computer:
-
 curl -o Desktop/sample.yara https://raw.githubusercontent.com/VirusTotal/yara/master/sample.rules
-
 Now, you have a copy of the rules stored in the sample.yara file on your desktop!
-
 Running YARA
 To run YARA from the command line, run the command:
-
 yara [OPTIONS] RULES_FILE TARGET
-
 The RULES_FILE points to a file that stores the YARA rules that you want to use, while TARGET points to a file, a folder or a process to be scanned.
-
 For example, let’s analyze if a random file is a PDF using YARA!
-
 We would first need to download the rules file that identifies a PDF from the yara_forensics repository:
-
 curl -o Desktop/pdf.yara https://raw.githubusercontent.com/Xumeiquer/yara-forensics/master/file/pdf.yar
-
 We can then run the YARA rules against the file we want to analyze:
-
 yara Desktop/pdf.yara TARGET_FILE_TO_ANALYZE
-
 Good Luck!
 There are many more ways of detecting malware, but YARA is a powerful way to detect and classify many different kinds of malicious files. Good luck with your journey of using YARA!
 
@@ -1575,42 +1545,42 @@ Nmap, also known as network mapper, is a free and open-source security tool wide
 However, Nmap has evolved to become more than just a port-scanning tool - it’s also used for service monitoring, vulnerability detection and exploitation just to name a few.
 Installation
 The quickest way to get up and running is by installing Nmap through the APT package manager:
-  sudo apt install nmap
+sudo apt install nmap
 Target specication
 Before we jump into network scanning, it’s important to dene and understand the methods that can be used to specify which targets to scan. The simplest way is specifying only one host, without any additional parameters:
-  nmap scanme.nmap.org
+nmap scanme.nmap.org
 Multiple hosts can be specied in subnet or IP range, either from the command line or a le:
-  nmap 192.168.1.0/24 # Scan a whole subnet
-  nmap 192.168.2.100-200 # Scan IP range
-  nmap 192.168.1.0/24 192.168.2.100-200 # Same as both of the above
-  nmap -iL targets.txt # Scan all IP addresses in text file
+nmap 192.168.1.0/24 # Scan a whole subnet
+nmap 192.168.2.100-200 # Scan IP range
+nmap 192.168.1.0/24 192.168.2.100-200 # Same as both of the above
+nmap -iL targets.txt # Scan all IP addresses in text file
 
 It’s also possible to exclude IP addresses from the scan:
-  nmap --exclude 192.168.6.1.1 192.168.1.0/24 # Can also be subnet or
-  nmap --excludefile targets.txt 192.168.1.0/24 # Exclude hosts present
+nmap --exclude 192.168.6.1.1 192.168.1.0/24 # Can also be subnet or
+nmap --excludefile targets.txt 192.168.1.0/24 # Exclude hosts present
 
 Host discovery
 Nmap optimizes port scan speed by rst checking if the target is online before attempting to scan any ports. This is called host discovery or ping scanning and is enabled in every scan by default.
 To determine target availability, Nmap sends an ICMP echo request (ping), ICMP timestamp request and probes TCP ports 80 and 443. In local networks, only ARP requests are utilized for host discovery.
 Running a host-discovery-only scan is possible in case we only want to see which hosts are online:
-  nmap -sn 192.168.1.0/24
+nmap -sn 192.168.1.0/24
 It’s often the case that hosts are congured to reject ICMP packets, in which case no ports are scanned as the target is seen as oine. In this case, we can make use of the pingless scan to skip host discovery and jump straight into port scanning:
-  nmap -Pn 192.168.6.1
+nmap -Pn 192.168.6.1
 Another great feature of Nmap is operating system detection, which is enabled with the -O ag:
-  nmap -O 192.168.6.1
+nmap -O 192.168.6.1
 Note that OS detection results are not 100% accurate and may vary depending on what and how many services have been exposed. It’s always best to analyze port scan results and manually determine the OS being used.
 Port scanning
 Nmap will by default scan only the most common 1,000 TCP ports of any given target, so it’s common to make use of the -p ag to specify which ports to scan:
-  nmap -p 80 scanme.nmap.org # Scan only port 80
-  nmap -p- scanme.nmap.org # Scan all 65535 ports
-  nmap -p 1-100, 445 scanme.nmap.org # Scan ports 1 to 100 and 445
+nmap -p 80 scanme.nmap.org # Scan only port 80
+nmap -p- scanme.nmap.org # Scan all 65535 ports
+nmap -p 1-100, 445 scanme.nmap.org # Scan ports 1 to 100 and 445
 However, keep in mind that this will only scan TCP ports and no network scan is complete without a UDP port scan, which we can enable with the -sU ag:
-  nmap -sU scanme.nmap.org
+nmap -sU scanme.nmap.org
 
 Pro tip: use --open to omit closed ports.
 For an even quicker scan we can enable the fast scan mode, which scans only the 100
 most common ports:
-  nmap -F scanme.nmap.org
+nmap -F scanme.nmap.org
 Nmap recognizes six port states:
 open - an application is listening on this port and actively accepting connections; closed - the port is reachable and responds to Nmap’s packets, but there is no application listening;
 ltered - Nmap was unable to reach the target port and as a result, couldn’t determine if the port is open. This occurs when a rewall or another network device is dropping the packets before they reach the target;
@@ -1619,7 +1589,7 @@ open|ltered - Nmap was unable to determine if the port is open or ltered; closed
 Service and version detection
 Well-known and popular services are assigned default port numbers by The Internet Assigned Numbers Authority (IANA), in order to establish standards and avoid interfering port numbers.
 Nmap determines which service is running on a port via its nmap-services registry le containing well-known services and their corresponding port numbers, originally based on IANA’s port list but with minor modications:
-  Fields in this file are: Service name, portnum/protocol, open-frequ
+Fields in this file are: Service name, portnum/protocol, open-frequ
 ftp     21/sctp 0.000000
 ftp     21/tcp  0.197667
 ftp     21/udp  0.004844
@@ -1629,19 +1599,19 @@ ssh     22/udp  0.003905
 telnet  23/tcp  0.221265
 telnet  23/udp  0.006211
 [output omitted]
- File Transfer [Control] | File Tran
- File Transfer [Control]
- File Transfer [Control]
- Secure Shell Login | The Secure She
- Secure Shell Login
- Secure Shell Login
+File Transfer [Control] | File Tran
+File Transfer [Control]
+File Transfer [Control]
+Secure Shell Login | The Secure She
+Secure Shell Login
+Secure Shell Login
 As a result, port scan results may be misleading as an SSH server may easily be congured to listen on port 80/tcp instead of 22/tcp and showing up as HTTP. For more accurate results the service and version detection scan may be enabled with the -sV ag:
-  nmap -sV <target>
+nmap -sV <target>
 
 Nmap is now instructed to communicate with the service directly and retrieve more information about the running service and its version (also known as banner grabbing):
-  PORT   STATE SERVICE VERSION
-  22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; p
-  80/tcp open  http    nginx 1.14.0 (Ubuntu)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; p
+80/tcp open  http    nginx 1.14.0 (Ubuntu)
 Service and version detection scans take much longer to complete but oer more detailed and accurate information about the service.
 TCP SYN Scan
 Nmap oers various port scanning techniques, each of which dier in functionality and what they’re used for. Understanding how the default TCP SYN scan technique works goes a long way towards being able to use and understand other techniques.
@@ -1669,156 +1639,155 @@ Backdoor detection
 Vulnerability exploitation
 Without going into details, it’s worth mentioning that NSE supports four types of scripts depending on which phase they run in and that each NSE script belongs to at least one category - which you can read about [here](https://nmap.org/book/nse-usage.html).
 Nmap ships with over 500 [NSE scripts](https://github.com/nmap/nmap/tree/master/scripts) in a default installation, ready for use. An interesting one seems to be the ssh-auth-methods script. We can guess what it does from its name, but before running it against a target it’s good practice to use the help command to check what the script does, which category it belongs to and how it behaves:
-  root@kali:~# nmap --script-help=ssh-auth-methods
-  ssh-auth-methods
-  Categories: auth intrusive
-  https://nmap.org/nsedoc/scripts/ssh-auth-methods.html
-    Returns authentication methods that a SSH server supports.
-    This is in the "intrusive" category because it starts an authentica
-    username which may be invalid. The abandoned connection will likely
+root@kali:home# nmap --script-help=ssh-auth-methods
+ssh-auth-methods
+Categories: auth intrusive
+https://nmap.org/nsedoc/scripts/ssh-auth-methods.html
+Returns authentication methods that a SSH server supports.
+This is in the "intrusive" category because it starts an authentica
+username which may be invalid. The abandoned connection will likely
 The script will connect to an SSH server and check what authentication methods it accepts. This is a very useful script to ensure that the servers in your network aren’t accepting password authentication when you only want to support key-based authentication. Let’s run that against an SSH server:
-  root@kali:~# nmap --script=ssh-auth-methods -p 22 scanme.nmap.org
-  PORT   STATE SERVICE
-  22/tcp open  ssh
-  | ssh-auth-methods:
-  |   Supported authentication methods:
-  |     publickey
+root@kali:home# nmap --script=ssh-auth-methods -p 22 scanme.nmap.org
+PORT   STATE SERVICE
+22/tcp open  ssh
+| ssh-auth-methods:
+|   Supported authentication methods:
+|     publickey
 |_ password
 Script output shows that the target SSH server accepts both public key and password authentication.
 And of course, since it’s Nmap, we can already guess there’s powerful exibility and about a million ways we can specify the scripts, but let’s cover the most important methods:
-  # Load all scripts in discovery and safe category
-  nmap --script discovery,safe <target>
-  # Load all scripts with names starting with ftp-
-  nmap --script "ftp-*" <target>
-  # Load all scripts not belonging in exploit category
-  nmap --script "not exploit" <target>
+Load all scripts in discovery and safe category
+nmap --script discovery,safe <target>
+Load all scripts with names starting with ftp-
+nmap --script "ftp-*" <target>
+Load all scripts not belonging in exploit category
+nmap --script "not exploit" <target>
 
 Scan Reports
 It’s good practice to save and export all scan results so that they are accessible later and also parsable by a 3rd party software. Nmap supports three major formats when it comes to exporting results:
-  nmap -oN results scanme.nmap.org # Normal format
-  nmap -oX results scanme.nmap.org # XML format
-  nmap -oG results scanme.nmap.org # Grep-able format
-  nmap -oA results scanme.nmap.org # All of the above
+nmap -oN results scanme.nmap.org # Normal format
+nmap -oX results scanme.nmap.org # XML format
+nmap -oG results scanme.nmap.org # Grep-able format
+nmap -oA results scanme.nmap.org # All of the above
 Conclusion
 Knowing how to operate Nmap is essential as it gives you more insight on what’s going on inside your network and allows you to monitor dierent services or even regularly check for security miscongurations and/or vulnerabilities. Logging scan results is as important as regularly checking your network with Nmap - one doesn’t work without the other!
 
 ```terminal
-root@kali:~# nmap
+root@kali:/# nmap
 Nmap 7.91 ( https://nmap.org )
 Usage: nmap [Scan Type(s)] [Options] {target specification}
 TARGET SPECIFICATION:
-  Can pass hostnames, IP addresses, networks, etc.
-  Ex: scanme.nmap.org, microsoft.com/24, 192.168.0.1; 10.0.0-255.1-254
-  -iL <inputfilename>: Input from list of hosts/networks
-  -iR <num hosts>: Choose random targets
-  --exclude <host1[,host2][,host3],...>: Exclude hosts/networks
-  --excludefile <exclude_file>: Exclude list from file
+Can pass hostnames, IP addresses, networks, etc.
+Ex: scanme.nmap.org, microsoft.com/24, 192.168.0.1; 10.0.0-255.1-254
+-iL <inputfilename>: Input from list of hosts/networks
+-iR <num hosts>: Choose random targets
+--exclude <host1[,host2][,host3],...>: Exclude hosts/networks
+--excludefile <exclude_file>: Exclude list from file
 HOST DISCOVERY:
-  -sL: List Scan - simply list targets to scan
-  -sn: Ping Scan - disable port scan
-  -Pn: Treat all hosts as online -- skip host discovery
-  -PS/PA/PU/PY[portlist]: TCP SYN/ACK, UDP or SCTP discovery to given ports
-  -PE/PP/PM: ICMP echo, timestamp, and netmask request discovery probes
-  -PO[protocol list]: IP Protocol Ping
-  -n/-R: Never do DNS resolution/Always resolve [default: sometimes]
-  --dns-servers <serv1[,serv2],...>: Specify custom DNS servers
-  --system-dns: Use OS's DNS resolver
-  --traceroute: Trace hop path to each host
+-sL: List Scan - simply list targets to scan
+-sn: Ping Scan - disable port scan
+-Pn: Treat all hosts as online -- skip host discovery
+-PS/PA/PU/PY[portlist]: TCP SYN/ACK, UDP or SCTP discovery to given ports
+-PE/PP/PM: ICMP echo, timestamp, and netmask request discovery probes
+-PO[protocol list]: IP Protocol Ping
+-n/-R: Never do DNS resolution/Always resolve [default: sometimes]
+--dns-servers <serv1[,serv2],...>: Specify custom DNS servers
+--system-dns: Use OS's DNS resolver
+--traceroute: Trace hop path to each host
 SCAN TECHNIQUES:
-  -sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans
-  -sU: UDP Scan
-  -sN/sF/sX: TCP Null, FIN, and Xmas scans
-  --scanflags <flags>: Customize TCP scan flags
-  -sI <zombie host[:probeport]>: Idle scan
-  -sY/sZ: SCTP INIT/COOKIE-ECHO scans
-  -sO: IP protocol scan
-  -b <FTP relay host>: FTP bounce scan
+-sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans
+-sU: UDP Scan
+-sN/sF/sX: TCP Null, FIN, and Xmas scans
+--scanflags <flags>: Customize TCP scan flags
+-sI <zombie host[:probeport]>: Idle scan
+-sY/sZ: SCTP INIT/COOKIE-ECHO scans
+-sO: IP protocol scan
+-b <FTP relay host>: FTP bounce scan
 PORT SPECIFICATION AND SCAN ORDER:
-  -p <port ranges>: Only scan specified ports
-    Ex: -p22; -p1-65535; -p U:53,111,137,T:21-25,80,139,8080,S:9
-  --exclude-ports <port ranges>: Exclude the specified ports from scanning
-  -F: Fast mode - Scan fewer ports than the default scan
-  -r: Scan ports consecutively - don't randomize
-  --top-ports <number>: Scan <number> most common ports
-  --port-ratio <ratio>: Scan ports more common than <ratio>
+-p <port ranges>: Only scan specified ports
+Ex: -p22; -p1-65535; -p U:53,111,137,T:21-25,80,139,8080,S:9
+--exclude-ports <port ranges>: Exclude the specified ports from scanning
+-F: Fast mode - Scan fewer ports than the default scan
+-r: Scan ports consecutively - don't randomize
+--top-ports <number>: Scan <number> most common ports
+--port-ratio <ratio>: Scan ports more common than <ratio>
 SERVICE/VERSION DETECTION:
-  -sV: Probe open ports to determine service/version info
-  --version-intensity <level>: Set from 0 (light) to 9 (try all probes)
-  --version-light: Limit to most likely probes (intensity 2)
-  --version-all: Try every single probe (intensity 9)
-  --version-trace: Show detailed version scan activity (for debugging)
+-sV: Probe open ports to determine service/version info
+--version-intensity <level>: Set from 0 (light) to 9 (try all probes)
+--version-light: Limit to most likely probes (intensity 2)
+--version-all: Try every single probe (intensity 9)
+--version-trace: Show detailed version scan activity (for debugging)
 SCRIPT SCAN:
-  -sC: equivalent to --script=default
-  --script=<Lua scripts>: <Lua scripts> is a comma separated list of
-           directories, script-files or script-categories
-  --script-args=<n1=v1,[n2=v2,...]>: provide arguments to scripts
-  --script-args-file=filename: provide NSE script args in a file
-  --script-trace: Show all data sent and received
-  --script-updatedb: Update the script database.
-  --script-help=<Lua scripts>: Show help about scripts.
-           <Lua scripts> is a comma-separated list of script-files or
-           script-categories.
+-sC: equivalent to --script=default
+--script=<Lua scripts>: <Lua scripts> is a comma separated list of
+directories, script-files or script-categories
+--script-args=<n1=v1,[n2=v2,...]>: provide arguments to scripts
+--script-args-file=filename: provide NSE script args in a file
+--script-trace: Show all data sent and received
+--script-updatedb: Update the script database.
+--script-help=<Lua scripts>: Show help about scripts.
+<Lua scripts> is a comma-separated list of script-files or
+script-categories.
 OS DETECTION:
-  -O: Enable OS detection
-  --osscan-limit: Limit OS detection to promising targets
-  --osscan-guess: Guess OS more aggressively
+-O: Enable OS detection
+--osscan-limit: Limit OS detection to promising targets
+--osscan-guess: Guess OS more aggressively
 TIMING AND PERFORMANCE:
-  Options which take <time> are in seconds, or append 'ms' (milliseconds),
-  's' (seconds), 'm' (minutes), or 'h' (hours) to the value (e.g. 30m).
-  -T<0-5>: Set timing template (higher is faster)
-  --min-hostgroup/max-hostgroup <size>: Parallel host scan group sizes
-  --min-parallelism/max-parallelism <numprobes>: Probe parallelization
-  --min-rtt-timeout/max-rtt-timeout/initial-rtt-timeout <time>: Specifies
-      probe round trip time.
-  --max-retries <tries>: Caps number of port scan probe retransmissions.
-  --host-timeout <time>: Give up on target after this long
-  --scan-delay/--max-scan-delay <time>: Adjust delay between probes
-  --min-rate <number>: Send packets no slower than <number> per second
-  --max-rate <number>: Send packets no faster than <number> per second
+Options which take <time> are in seconds, or append 'ms' (milliseconds),
+'s' (seconds), 'm' (minutes), or 'h' (hours) to the value (e.g. 30m).
+-T<0-5>: Set timing template (higher is faster)
+--min-hostgroup/max-hostgroup <size>: Parallel host scan group sizes
+--min-parallelism/max-parallelism <numprobes>: Probe parallelization
+--min-rtt-timeout/max-rtt-timeout/initial-rtt-timeout <time>: Specifies
+probe round trip time.
+--max-retries <tries>: Caps number of port scan probe retransmissions.
+--host-timeout <time>: Give up on target after this long
+--scan-delay/--max-scan-delay <time>: Adjust delay between probes
+--min-rate <number>: Send packets no slower than <number> per second
+--max-rate <number>: Send packets no faster than <number> per second
 FIREWALL/IDS EVASION AND SPOOFING:
-  -f; --mtu <val>: fragment packets (optionally w/given MTU)
-  -D <decoy1,decoy2[,ME],...>: Cloak a scan with decoys
-  -S <IP_Address>: Spoof source address
-  -e <iface>: Use specified interface
-  -g/--source-port <portnum>: Use given port number
-  --proxies <url1,[url2],...>: Relay connections through HTTP/SOCKS4 proxies
-  --data <hex string>: Append a custom payload to sent packets
-  --data-string <string>: Append a custom ASCII string to sent packets
-  --data-length <num>: Append random data to sent packets
-  --ip-options <options>: Send packets with specified ip options
-  --ttl <val>: Set IP time-to-live field
-  --spoof-mac <mac address/prefix/vendor name>: Spoof your MAC address
-  --badsum: Send packets with a bogus TCP/UDP/SCTP checksum
+-f; --mtu <val>: fragment packets (optionally w/given MTU)
+-D <decoy1,decoy2[,ME],...>: Cloak a scan with decoys
+-S <IP_Address>: Spoof source address
+-e <iface>: Use specified interface
+-g/--source-port <portnum>: Use given port number
+--proxies <url1,[url2],...>: Relay connections through HTTP/SOCKS4 proxies
+--data <hex string>: Append a custom payload to sent packets
+--data-string <string>: Append a custom ASCII string to sent packets
+--data-length <num>: Append random data to sent packets
+--ip-options <options>: Send packets with specified ip options
+--ttl <val>: Set IP time-to-live field
+--spoof-mac <mac address/prefix/vendor name>: Spoof your MAC address
+--badsum: Send packets with a bogus TCP/UDP/SCTP checksum
 OUTPUT:
-  -oN/-oX/-oS/-oG <file>: Output scan in normal, XML, s|<rIpt kIddi3,
-     and Grepable format, respectively, to the given filename.
-  -oA <basename>: Output in the three major formats at once
-  -v: Increase verbosity level (use -vv or more for greater effect)
-  -d: Increase debugging level (use -dd or more for greater effect)
-  --reason: Display the reason a port is in a particular state
-  --open: Only show open (or possibly open) ports
-  --packet-trace: Show all packets sent and received
-  --iflist: Print host interfaces and routes (for debugging)
-  --append-output: Append to rather than clobber specified output files
-  --resume <filename>: Resume an aborted scan
-  --stylesheet <path/URL>: XSL stylesheet to transform XML output to HTML
-  --webxml: Reference stylesheet from Nmap.Org for more portable XML
-  --no-stylesheet: Prevent associating of XSL stylesheet w/XML output
+-oN/-oX/-oS/-oG <file>: Output scan in normal, XML, s|<rIpt kIddi3,
+and Grepable format, respectively, to the given filename.
+-oA <basename>: Output in the three major formats at once
+-v: Increase verbosity level (use -vv or more for greater effect)
+-d: Increase debugging level (use -dd or more for greater effect)
+--reason: Display the reason a port is in a particular state
+--open: Only show open (or possibly open) ports
+--packet-trace: Show all packets sent and received
+--iflist: Print host interfaces and routes (for debugging)
+--append-output: Append to rather than clobber specified output files
+--resume <filename>: Resume an aborted scan
+--stylesheet <path/URL>: XSL stylesheet to transform XML output to HTML
+--webxml: Reference stylesheet from Nmap.Org for more portable XML
+--no-stylesheet: Prevent associating of XSL stylesheet w/XML output
 MISC:
-  -6: Enable IPv6 scanning
-  -A: Enable OS detection, version detection, script scanning, and traceroute
-  --datadir <dirname>: Specify custom Nmap data file location
-  --send-eth/--send-ip: Send using raw ethernet frames or IP packets
-  --privileged: Assume that the user is fully privileged
-  --unprivileged: Assume the user lacks raw socket privileges
-  -V: Print version number
-  -h: Print this help summary page.
+-6: Enable IPv6 scanning
+-A: Enable OS detection, version detection, script scanning, and traceroute
+--datadir <dirname>: Specify custom Nmap data file location
+--send-eth/--send-ip: Send using raw ethernet frames or IP packets
+--privileged: Assume that the user is fully privileged
+--unprivileged: Assume the user lacks raw socket privileges
+-V: Print version number
+-h: Print this help summary page.
 EXAMPLES:
-  nmap -v -A scanme.nmap.org
-  nmap -v -sn 192.168.0.0/16 10.0.0.0/8
-  nmap -v -iR 10000 -Pn -p 80
+nmap -v -A scanme.nmap.org
+nmap -v -sn 192.168.0.0/16 10.0.0.0/8
+nmap -v -iR 10000 -Pn -p 80
 SEE THE MAN PAGE (https://nmap.org/book/man.html) FOR MORE OPTIONS AND EXAMPLES
-root@kali:~# ^C
 ```
 
 ### Firewall Overview
@@ -1858,15 +1827,15 @@ On Windows, while you could use Windows Defender Firewall GUI to manage firewall
 The following example will use PowerShell Splatting to create a firewall rule:
 ```powershell
 $params = @{
-    Name = "Custom-Web-In-TCP"
-    DisplayName = "Custom Web (TCP-In)"
-    Description = "Allow Inbound Traffic to Custom Website."
-    Enabled = "True"
-    Profile = @("Domain", "Private")
-    Direction = "Inbound"
-    Action = "Allow"
-    Protocol = "TCP"
-    LocalPort = 8080
+Name = "Custom-Web-In-TCP"
+DisplayName = "Custom Web (TCP-In)"
+Description = "Allow Inbound Traffic to Custom Website."
+Enabled = "True"
+Profile = @("Domain", "Private")
+Direction = "Inbound"
+Action = "Allow"
+Protocol = "TCP"
+LocalPort = 8080
 }
 New-NetFirewallRule @params
 ```
@@ -1975,10 +1944,10 @@ A handy feature in Wireshark is Export Objects which can be accessed through Fil
 
 Filters
 Filtering packets in Wireshark is fairly easy and straightforward. Users can write their own lters and combine them in a lter string that meets their needs. For users who aren’t writing their own lters, Wireshark provides the option of using premade lters. This functionality can be accessed by clicking on the blue ribbon on the left- hand side of the lter input eld. The following are illustrative examples:
-  http.request.method == GET
-  !(tcp.port == 22)
-  tcp portrange 1234-3456
-  src net 10.10.10.0/24
+http.request.method == GET
+!(tcp.port == 22)
+tcp portrange 1234-3456
+src net 10.10.10.0/24
 In Conclusion
 Wireshark is a useful tool for a wide range of network monitoring tasks. It’s a fun gadget for the enthusiast and a powerful tool for network professionals. This blog post only scratched the surface of what Wireshark is actually capable of. To explore this interesting and powerful system more fully, visit wireshark.org.
 
@@ -1997,93 +1966,89 @@ Most of us are familiar with usernames and passwords, the most common tool to se
 What is a password and how are they validated?
 Passwords are a memorized secret to conrm an identity (authorization) and have been used in various forms since ancient times. In the earliest days of computing, they were stored as plain text and simply checked against what a user typed in at login. This method has serious security implications if the password store is breached as an attacker immediately knows all passwords for users on the system, regardless of length or complexity.
 stored_value = user_typed_password
-  alice:superman
-  bob:password1
-  charlie:Fall2019
+alice:superman
+bob:password1
+charlie:Fall2019
 To improve upon this, password hash functions were introduced in the 1970’s to require storage of only the result of a cryptographic operation on the input data (the password). These functions are designed to be one-way operations meaning that if the password store is breached, an attacker cannot simply reverse the operation to identify the plaintext. The attacker must run dierent possible passwords through the function and check if the result matches the hash in order to determine what the original password was. An attacker also has the option of precomputing hashes for a variety of common inputs (e.g. all words in the dictionary) and then simply checking them against the list.
 stored_value = md5(user_typed_password)
 
 alice:$1$GLYHSR228wBAkRNvszBcq
-  bob:$1$qRY8xKlXT1hpwSbHLHz1F1
-  charlie:$1$099M/j2rhUjhJNhubIDer.
+bob:$1$qRY8xKlXT1hpwSbHLHz1F1
+charlie:$1$099M/j2rhUjhJNhubIDer.
 Security was further improved in the 1980’s with the introduction of password salt. This addresses a weakness when a password hash list is leaked and an attacker can generate the hash of a possible password and check it against the entire list at once. Salting adds a small, unique value before each stored hash and adds this value to what the user types. This means that an attacker has to compute a hash for each user rather than the whole set at a time which considerably slows them down. This method also mitigates the risk of precomputed hashes (rainbow tables) as the attacker doesn’t know the salt for a given hash ahead of time.
 stored_value = md5(salt + user_typed_password)
-  alice: $1$UrrgPCS4$fYVkQbmimV4BvRA3qgGvt.
-  bob:$1$EsGn7ajE$VYOlDX65VEmqkWADSXBt20
-  charlie:$1$u89C7Lrn$tsZoknNc1UMtHVKxdhXTf0
+alice: $1$UrrgPCS4$fYVkQbmimV4BvRA3qgGvt.
+bob:$1$EsGn7ajE$VYOlDX65VEmqkWADSXBt20
+charlie:$1$u89C7Lrn$tsZoknNc1UMtHVKxdhXTf0
 Additionally, passwords can be stored in plaintext encrypted with some form of reversible encryption (e.g. AES). Brute force attacks against the encryption key itself are nearly impossible but if the encryption key can be obtained from memory or unsecured conguration le, this method is as weak as plaintext.
 Unix Passwords
 Unix systems store passwords hashed and (usually) salted in the /etc/passwd and /etc/shadow les. /etc/passwd stores all the user data and attributes required during login. Additionally, the GECOS eld contains general user information such as name and phone number. /etc/shadow stores the actual hashed user passwords and the additional properties related to the password.
 Only the root user and privileged processes can read from it directly. Unprivileged processes must authenticate using the PAM (Pluggable Authentication Modules) library, which checks if the user password is correct without exposing the password hash.
 /etc/passwd
 rangeforce:x:0:0:rangeforce:/home/rangeforce/:/bin/bash
-1. Username.
-2. Password eld (x indicates that the encrypted password is stored in /etc/shadow
-le).
-3. Reserved User ID (ID 0 is reserved for the root).
-4. Group ID.
-5. Gecos eld contains additional info such as user’s full name, email, phone
-number.
+ 1.Username.
+ 2.Password eld (x indicates that the encrypted password is stored in /etc/shadow
+3.Reserved User ID (ID 0 is reserved for the root).
+4.Group ID.
+5.Gecos eld contains additional info such as user’s full name, email, phone number.
+6.Absolute path of the home directory, where the user will be after he/she logs in. 
+7.Absolute path to the shell the user uses./etc/shadow
 
-6. Absolute path of the home directory, where the user will be after he/she logs in. 7. Absolute path to the shell the user uses.
-/etc/shadow
 rangeforce:$6$3A6480HDa$3a011416c644336.e802RF433af:18075:0:99999:7:::
-1. Username.
-2. Password hash: Usually stored in the format $id$salt$hash, where the id
-identies the hashing algorithm: $1$ is MD5 $2$ is bcrypt $5$ is SHA-256 $6$ is
-SHA-512
-3. Days since last password change in Unix time.
-4. The minimum number of days required between password changes.
-5. The maximum number of days the password is valid.
-6. The number of days before password expiration that user is warned that his/her
-password must be changed.
+1.Username.
+2.Password hash: Usually stored in the format $id$salt$hash, where the id identies the hashing algorithm: $1$ is MD5 $2$ is bcrypt $5$ is SHA-256 $6$ is SHA-512
+3.Days since last password change in Unix time.
+4.The minimum number of days required between password changes.
+5.The maximum number of days the password is valid.
+6.The number of days before password expiration that user is warned that his/her password must be changed.
+
 Types of password attacks
 Password attacks generally break down into online cracking and oine cracking. With online cracking the attacker attempts to authenticate against a remote service. Login attempts are typically limited to only a few per second and most systems are logged and will lock out attackers after 5-10 failed attempts. This method is generally only useful if the attacker has a good guess of a user’s password.
 If the attacker has access to password hashes like shown above, they can attempt to crack the password oine where specialized software is used to run password attempts through the same algorithm as the actual application. Speed is limited only to processing power and depending on the algorithm and available resources, thousands to billions of password attempts per second against are possible with no fear of being locked out.
 Brute-force attack
 The simplest but most time-consuming type of attack is brute force where the attacker tries all possible combinations in a given keyspace, for example all possible 4 character passwords.
-  aaaa
-  aaab
-  aaac
-  ...
+aaaa
+aaab
+aaac
+...
 Brute force attacks are guaranteed to nd the correct password, but the amount of work increases exponentially with length.
 Dictionary attack
 Also known as a wordlist attack, is a straightforward attack, which simply reads a text le (dictionary) line by line and tries every line as a possible password candidate. The dictionary can be derived from common words in the language, previously cracked passwords, or target-specic information. Note that using a large wordlist is not the same as using an eective wordlist; basic reconnaissance can help you to learn about the target and nd a matching wordlist or you can create a custom wordlist by using crunch or an online wordlists generator.
 Combinator attack
 Basically, a recompilation of a dictionary, where each word of a dictionary is appended to each word in a dictionary.
 For example, if the dictionary contains these words:
-  one
-  two
-  three
-  four
+one
+two
+three
+four
 The password candidates would be:
-  oneone
-  onetwo
-  onethree
-  onefour
-  twoone
-  twotwo
-  twothree
-  twofour
-  threeone
-  threetwo
-  threethree
-  threefour
-  fourone
-  fourtwo
-  fourthree
-  fourfour
+oneone
+onetwo
+onethree
+onefour
+twoone
+twotwo
+twothree
+twofour
+threeone
+threetwo
+threethree
+threefour
+fourone
+fourtwo
+fourthree
+fourfour
 Hybrid attack
 A hybrid attack is a combination of a dictionary attack and a Brute-force attack where each word in the dictionary is modied according to a set of rules.
 If you have a dictionary with the word password in it, a hybrid attack could create a cracking list with all the possible combinations of the word with three numbers before and after.
-  password001
-  password002
-  password003
-  ...
-  password999
-  001password
-  002password
- Another problem in password security nowadays is password complexity. Keep in mind, the easier the password is to remember - the easier it is to guess for the attacker. Passwords written on sticky notes or stored in plain text negate the security of the password, no matter how sophisticated it is. To make passwords more memorable, people re-use the same passwords over and over again. Also, the most common and the worst ideas for passwords are:
+password001
+password002
+password003
+...
+password999
+001password
+002password
+Another problem in password security nowadays is password complexity. Keep in mind, the easier the password is to remember - the easier it is to guess for the attacker. Passwords written on sticky notes or stored in plain text negate the security of the password, no matter how sophisticated it is. To make passwords more memorable, people re-use the same passwords over and over again. Also, the most common and the worst ideas for passwords are:
 Pet names
 A notable date, such as a wedding anniversary A family member’s birthday
 Your child’s name
@@ -2097,97 +2062,99 @@ Password Cracking Tools Crunch
 Crunch is a wordlist generator (installed on Kali Linux by default) which can generate a wordlist from a given character set or a pattern.
 It has multiple generation modes:
 To create a dictionary with certain symbols:
-  root@kail:~# crunch 5 5 12345 -o output.txt
-  Crunch will now generate the following amount of data: 18750 bytes
-  0 MB
-  0 GB
-  0 TB
-  0 PB
-  Crunch will now generate the following number of lines: 3125
-  crunch: 100% completed generating output
-  root@kail:~# head output.txt
-  11111
-  11112
-  11113
-  11114
-  11115
+root@kail:home# crunch 5 5 12345 -o output.txt
+Crunch will now generate the following amount of data: 18750 bytes
+0 MB
+0 GB
+0 TB
+0 PB
+Crunch will now generate the following number of lines: 3125
+crunch: 100% completed generating output
+root@kail:home# head output.txt
+11111
+11112
+11113
+11114
+11115
 11121
 11122
 11123
 11124
 11125
 To create a dictionary from a certain pattern:
-           root@kail:~# crunch 9 9 qwe RTY 123 \#\@ -t Pa@s,o^d% -o output.txt
-           Crunch will now generate the following amount of data: 540 bytes
-           0 MB
-           0 GB
-           0 TB
-           0 PB
-           Crunch will now generate the following number of lines: 54
-           crunch: 100% completed generating output
-           root@kail:~# head output.txt
-           PaqsRo#d1
-           PaqsRo#d2
-           PaqsRo#d3
-           PaqsRo@d1
-           PaqsRo@d2
-           PaqsRo@d3
-           PaqsTo#d1
-           PaqsTo#d2
-           PaqsTo#d3
-           PaqsTo@d1
+root@kail:home# crunch 9 9 qwe RTY 123 \#\@ -t Pa@s,o^d% -o output.txt
+Crunch will now generate the following amount of data: 540 bytes
+0 MB
+0 GB
+0 TB
+0 PB
+Crunch will now generate the following number of lines: 54
+crunch: 100% completed generating output
+root@kail:home# head output.txt
+PaqsRo#d1
+PaqsRo#d2
+PaqsRo#d3
+PaqsRo@d1
+PaqsRo@d2
+PaqsRo@d3
+PaqsTo#d1
+PaqsTo#d2
+PaqsTo#d3
+PaqsTo@d1
 To create a dictionary by shuing dierent strings:
-           root@kail:~# crunch 1 1 -p Range Force Pass
-           Crunch will now generate the following amount of data: 90 bytes
-           0 MB
-           0 GB
-           0 TB
-           0 PB
-           Crunch will now generate the following number of lines: 6
-           ForcePassRange
-           ForceRangePass
-           PassForceRange
-           PassRangeForce
-           RangeForcePass
-           RangePassForce
+root@kail:home# crunch 1 1 -p Range Force Pass
+Crunch will now generate the following amount of data: 90 bytes
+0 MB
+0 GB
+0 TB
+0 PB
+Crunch will now generate the following number of lines: 6
+ForcePassRange
+ForceRangePass
+PassForceRange
+PassRangeForce
+RangeForcePass
+RangePassForce
+
 John the Ripper
 John the Ripper or just John is a password cracking tool which supports most of the commonly used types of hashes. It only works with salted hashes and it brute-forces passwords that are shorter than 8 characters.
-Usage: john [hash file] --wordlist=[wordlist path]
-
+Usage: `john [hash file] --wordlist=[wordlist path]`
 John will load the hashes, analyze the type of hash and identify salts. Afterward, it will proceed with the attack. Some of them might take a while as John the Ripper has a huge variety of attack modes, rules, lters, and utilities. As John itself works only with hashes, it can not work with encrypted les. That is when its utilities come in handy.
-unshadow
+
+nshadow
 Unshadow is a function to optimize the cracking of the user passwords. It combines the les passwd and shadow in a single le, so John can use the data from Gecos eld to enhance the wordlist.
 Usage: unshadow /etc/passwd /etc/shadow > unshadowed.txt zip2john, rar2john
 Converts compressed and password protected les from *.zip and *.rar to the suitable John format, which contains the password hash.
-Usage: zip2john [compressed file] > [hashfile] THC Hydra
+Usage: zip2john [compressed file] > [hashfile] 
+
+THC Hydra
 Hydra is another popular password recovery tool and is often referred to the same application area as John the Ripper, despite Hydra being an online password cracker.
 It supports numerous protocols to attack and is intended for password brute forcing on remote systems.
-  root@kali:~# hydra -l root -P /usr/share/wordlists/rockyou.txt -t 6
-  Hydra v7.6 (c)2013 by van Hauser/THC & David Maciejak - for legal pu
-  Hydra (http://www.thc.org/thc-hydra) starting at 2014-05-19 07:53:33
-  [DATA] 6 tasks, 1 server, 1003 login tries (l:1/p:1003), ~167 tries
-  [DATA] attacking service ssh on port 22
+root@kali:home# hydra -l root -P /usr/share/wordlists/rockyou.txt -t 6
+Hydra v7.6 (c)2013 by van Hauser/THC & David Maciejak - for legal pu
+Hydra (http://www.thc.org/thc-hydra) starting at 2014-05-19 07:53:33
+[DATA] 6 tasks, 1 server, 1003 login tries (l:1/p:1003), 167 tries
+[DATA] attacking service ssh on port 22
 Patator
 Patator was developed as a more exible alternative to other brute-force tools such as THC Hydra. As patator is not as user-friendly as some of the other tools, let’s break down the example syntax.
-  patator http_fuzz auth_type=basic url=http://example.com user_pass=a
+patator http_fuzz auth_type=basic url=http://example.com user_pass=a
 This command interprets into use HTTP Brute-force module to bypass basic authentication at target example.com for the user admin using the entries of wordlist.txt as password candidates, and ignore 401 Unauthorized responses.
 Hashcat
 One of the common tools which oer multiple attack modes for eective password recovery. It supports CPU and GPU-acceleration which helps to crack hashes in a shorter time. The principle of work in most of the password recovery tools is similar - by picking a possible candidate for a password from the predened wordlist.
 Usage: hashcat [-m] [-a] [-o file] [hash-file] [wordlist] -m - type of hash; -a - attack mode; -o - path for the output le;
-  root@server:~# hashcat -m 0 hashes rockyou.txt --force
-  hashcat (v4.0.1) starting...
-  OpenCL Platform #1: The pocl project
-  ====================================
-  Device 1: pthread-Intel(R) Xeon(R) CPU E7- 4870  @ 2.40GHz, 256/7
-  Hashes: 8 digests; 8 unique digests, 1 unique salts
-  Bitmaps: 16 bits, 65536 entries, 0x0000ffff mask, 262144 bytes, 5/13
-  Rules: 1
-  Dictionary cache built:
-  Filename..: rockyou.txt
-  Passwords.: 14344391
-  Bytes.....: 139921497
-  Keyspace..: 14344384
-  Runtime...: 3 secs
+root@server:home# hashcat -m 0 hashes rockyou.txt --force
+hashcat (v4.0.1) starting.
+OpenCL Platform #1: The pocl project
+Device 1: pthread-Intel(R) Xeon(R) CPU E7- 4870  @ 2.40GHz, 256/7
+Hashes: 8 digests; 8 unique digests, 1 unique salts
+Bitmaps: 16 bits, 65536 entries, 0x0000ffff mask, 262144 bytes, 5/13
+Rules: 1
+Dictionary cache built:
+Filename..: rockyou.txt
+Passwords.: 14344391
+Bytes.....: 139921497
+Keyspace..: 14344384
+Runtime...: 3 secs
 Conclusion
 Hopefully you now have a basic understanding of how passwords are stored and cracked. With these techniques in mind, some good advice for creating a password is that:
 It must be at least 8 characters long (12+ is better)
