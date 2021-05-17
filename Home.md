@@ -1351,12 +1351,13 @@ You can then fill web content for that domain in the domain-specific directory. 
 
 sudo touch /var/www/mysite.com/index.html
 The contents of that index file could be as simple as the following:
-
+```html
 <html>
    <body>
        <h1>This is your index page :) </h1>
    </body>
 </html>
+```
 For Apache to serve your content, it will need configuration files for this specific domain. So you need to create a configuration file named “YOUR_DOMAIN.conf” in the “sites-available” directory. You can do so using the following command:
 
 sudo touch /etc/apache2/sites-available/mysite.com.conf
@@ -1570,15 +1571,15 @@ Knows how to detect open ports and listening services.
 Knows how to fingerprint hosts based on running services.
 Knows how to use Nmap's scripts.
 
-Nmap, also known as network mapper, is a free and open-source security tool widely known for its powerful network discovery, enumeration and security auditing abilities. Network administrators utilize Nmap to establish a network map and get more information about what’s going on inside the network: which hosts are online, what ports are open, which services are o ered, and more.
+Nmap, also known as network mapper, is a free and open-source security tool widely known for its powerful network discovery, enumeration and security auditing abilities. Network administrators utilize Nmap to establish a network map and get more information about what’s going on inside the network: which hosts are online, what ports are open, which services are oered, and more.
 However, Nmap has evolved to become more than just a port-scanning tool - it’s also used for service monitoring, vulnerability detection and exploitation just to name a few.
 Installation
 The quickest way to get up and running is by installing Nmap through the APT package manager:
   sudo apt install nmap
-Target speci cation
-Before we jump into network scanning, it’s important to de ne and understand the methods that can be used to specify which targets to scan. The simplest way is specifying only one host, without any additional parameters:
+Target specication
+Before we jump into network scanning, it’s important to dene and understand the methods that can be used to specify which targets to scan. The simplest way is specifying only one host, without any additional parameters:
   nmap scanme.nmap.org
-Multiple hosts can be speci ed in subnet or IP range, either from the command line or a  le:
+Multiple hosts can be specied in subnet or IP range, either from the command line or a le:
   nmap 192.168.1.0/24 # Scan a whole subnet
   nmap 192.168.2.100-200 # Scan IP range
   nmap 192.168.1.0/24 192.168.2.100-200 # Same as both of the above
@@ -1589,21 +1590,21 @@ It’s also possible to exclude IP addresses from the scan:
   nmap --excludefile targets.txt 192.168.1.0/24 # Exclude hosts present
 
 Host discovery
-Nmap optimizes port scan speed by  rst checking if the target is online before attempting to scan any ports. This is called host discovery or ping scanning and is enabled in every scan by default.
+Nmap optimizes port scan speed by rst checking if the target is online before attempting to scan any ports. This is called host discovery or ping scanning and is enabled in every scan by default.
 To determine target availability, Nmap sends an ICMP echo request (ping), ICMP timestamp request and probes TCP ports 80 and 443. In local networks, only ARP requests are utilized for host discovery.
 Running a host-discovery-only scan is possible in case we only want to see which hosts are online:
   nmap -sn 192.168.1.0/24
-It’s often the case that hosts are con gured to reject ICMP packets, in which case no ports are scanned as the target is seen as o ine. In this case, we can make use of the pingless scan to skip host discovery and jump straight into port scanning:
+It’s often the case that hosts are congured to reject ICMP packets, in which case no ports are scanned as the target is seen as oine. In this case, we can make use of the pingless scan to skip host discovery and jump straight into port scanning:
   nmap -Pn 192.168.6.1
-Another great feature of Nmap is operating system detection, which is enabled with the -O  ag:
+Another great feature of Nmap is operating system detection, which is enabled with the -O ag:
   nmap -O 192.168.6.1
 Note that OS detection results are not 100% accurate and may vary depending on what and how many services have been exposed. It’s always best to analyze port scan results and manually determine the OS being used.
 Port scanning
-Nmap will by default scan only the most common 1,000 TCP ports of any given target, so it’s common to make use of the -p  ag to specify which ports to scan:
+Nmap will by default scan only the most common 1,000 TCP ports of any given target, so it’s common to make use of the -p ag to specify which ports to scan:
   nmap -p 80 scanme.nmap.org # Scan only port 80
   nmap -p- scanme.nmap.org # Scan all 65535 ports
   nmap -p 1-100, 445 scanme.nmap.org # Scan ports 1 to 100 and 445
-However, keep in mind that this will only scan TCP ports and no network scan is complete without a UDP port scan, which we can enable with the -sU  ag:
+However, keep in mind that this will only scan TCP ports and no network scan is complete without a UDP port scan, which we can enable with the -sU ag:
   nmap -sU scanme.nmap.org
 
 Pro tip: use --open to omit closed ports.
@@ -1612,13 +1613,13 @@ most common ports:
   nmap -F scanme.nmap.org
 Nmap recognizes six port states:
 open - an application is listening on this port and actively accepting connections; closed - the port is reachable and responds to Nmap’s packets, but there is no application listening;
- ltered - Nmap was unable to reach the target port and as a result, couldn’t determine if the port is open. This occurs when a  rewall or another network device is dropping the packets before they reach the target;
-un ltered - Nmap was able to reach the port but couldn’t determine if it’s open or closed;
-open| ltered - Nmap was unable to determine if the port is open or  ltered; closed| ltered - Occurs only in IP ID idle scan when Nmap is unable to determine if a port is closed or  ltered.
+ltered - Nmap was unable to reach the target port and as a result, couldn’t determine if the port is open. This occurs when a rewall or another network device is dropping the packets before they reach the target;
+unltered - Nmap was able to reach the port but couldn’t determine if it’s open or closed;
+open|ltered - Nmap was unable to determine if the port is open or ltered; closed|ltered - Occurs only in IP ID idle scan when Nmap is unable to determine if a port is closed or ltered.
 Service and version detection
 Well-known and popular services are assigned default port numbers by The Internet Assigned Numbers Authority (IANA), in order to establish standards and avoid interfering port numbers.
-Nmap determines which service is running on a port via its nmap-services registry  le containing well-known services and their corresponding port numbers, originally based on IANA’s port list but with minor modi cations:
-  # Fields in this file are: Service name, portnum/protocol, open-frequ
+Nmap determines which service is running on a port via its nmap-services registry le containing well-known services and their corresponding port numbers, originally based on IANA’s port list but with minor modications:
+  Fields in this file are: Service name, portnum/protocol, open-frequ
 ftp     21/sctp 0.000000
 ftp     21/tcp  0.197667
 ftp     21/udp  0.004844
@@ -1628,34 +1629,34 @@ ssh     22/udp  0.003905
 telnet  23/tcp  0.221265
 telnet  23/udp  0.006211
 [output omitted]
-# File Transfer [Control] | File Tran
-# File Transfer [Control]
-# File Transfer [Control]
-# Secure Shell Login | The Secure She
-# Secure Shell Login
-# Secure Shell Login
-As a result, port scan results may be misleading as an SSH server may easily be con gured to listen on port 80/tcp instead of 22/tcp and showing up as HTTP. For more accurate results the service and version detection scan may be enabled with the -sV  ag:
+ File Transfer [Control] | File Tran
+ File Transfer [Control]
+ File Transfer [Control]
+ Secure Shell Login | The Secure She
+ Secure Shell Login
+ Secure Shell Login
+As a result, port scan results may be misleading as an SSH server may easily be congured to listen on port 80/tcp instead of 22/tcp and showing up as HTTP. For more accurate results the service and version detection scan may be enabled with the -sV ag:
   nmap -sV <target>
 
 Nmap is now instructed to communicate with the service directly and retrieve more information about the running service and its version (also known as banner grabbing):
   PORT   STATE SERVICE VERSION
   22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; p
   80/tcp open  http    nginx 1.14.0 (Ubuntu)
-Service and version detection scans take much longer to complete but o er more detailed and accurate information about the service.
+Service and version detection scans take much longer to complete but oer more detailed and accurate information about the service.
 TCP SYN Scan
-Nmap o ers various port scanning techniques, each of which di er in functionality and what they’re used for. Understanding how the default TCP SYN scan technique works goes a long way towards being able to use and understand other techniques.
+Nmap oers various port scanning techniques, each of which dier in functionality and what they’re used for. Understanding how the default TCP SYN scan technique works goes a long way towards being able to use and understand other techniques.
 TCP SYN scan is based on the TCP 3-way handshake used to establish a connection between client and server. The client initiates the handshake by sending a SYN packet to the server, if the server responds with SYN/ACK, the client responds back with ACK - at which point the handshake is complete and the connection is established.
 
 client--SYN--wall-->server
 client<--SYN/ACK--wall--server
 client--ACK--wall-->server
 
-In TCP SYN scanning, Nmap initiates a 3-way handshake but interrupts the handshake when the server responds with SYN/ACK. This is because Nmap already got a con rmation that the port is reachable when the server replied with SYN/ACK, and there is no need to establish a full connection.
-Nmap reports a port as  ltered if there is no response from the server after sending a SYN packet, which is most likely due to the  rewall dropping the packet.
+In TCP SYN scanning, Nmap initiates a 3-way handshake but interrupts the handshake when the server responds with SYN/ACK. This is because Nmap already got a conrmation that the port is reachable when the server replied with SYN/ACK, and there is no need to establish a full connection.
+Nmap reports a port as ltered if there is no response from the server after sending a SYN packet, which is most likely due to the rewall dropping the packet.
 
 client==SYN==>wall  server
 
-The server responds with an RST (reset) packet if there is no application listening on the requested port. A reset packet may also be indicative of a  rewall con gured to reject packets and respond with an RST packet, even though there is an application
+The server responds with an RST (reset) packet if there is no application listening on the requested port. A reset packet may also be indicative of a rewall congured to reject packets and respond with an RST packet, even though there is an application
 
 client--SYN--wall-->server
 client<==RST==wall==server
@@ -1684,7 +1685,7 @@ The script will connect to an SSH server and check what authentication methods i
   |     publickey
 |_ password
 Script output shows that the target SSH server accepts both public key and password authentication.
-And of course, since it’s Nmap, we can already guess there’s powerful  exibility and about a million ways we can specify the scripts, but let’s cover the most important methods:
+And of course, since it’s Nmap, we can already guess there’s powerful exibility and about a million ways we can specify the scripts, but let’s cover the most important methods:
   # Load all scripts in discovery and safe category
   nmap --script discovery,safe <target>
   # Load all scripts with names starting with ftp-
@@ -1699,7 +1700,7 @@ It’s good practice to save and export all scan results so that they are access
   nmap -oG results scanme.nmap.org # Grep-able format
   nmap -oA results scanme.nmap.org # All of the above
 Conclusion
-Knowing how to operate Nmap is essential as it gives you more insight on what’s going on inside your network and allows you to monitor di erent services or even regularly check for security miscon gurations and/or vulnerabilities. Logging scan results is as important as regularly checking your network with Nmap - one doesn’t work without the other!
+Knowing how to operate Nmap is essential as it gives you more insight on what’s going on inside your network and allows you to monitor dierent services or even regularly check for security miscongurations and/or vulnerabilities. Logging scan results is as important as regularly checking your network with Nmap - one doesn’t work without the other!
 
 ```terminal
 root@kali:~# nmap
@@ -1821,6 +1822,128 @@ root@kali:~# ^C
 ```
 
 ### Firewall Overview
+
+Firewall, network or host based, is a crucial element in an IT environment.
+
+In this module you will go over the very basics of what a firewall is, what is its purpose and what sort of firewall are out there.
+
+LEARNING OUTCOMES
+
+A novice IT enthusiast has a general idea of what a firewall is.
+
+Introduction
+In the broadest sense, firewall is a mechanism that allows you to govern the traffic that goes through it, thereby allowing you to dictate what kind of traffic is allowed, or denied, between the firewalled infrastructure and the outer network.
+
+To ensure that it's working effectively, a firewall has to be configured properly. A poorly configured firewall will just become another vulnerability.
+
+It is an essential component of IT security, the first line of defense from the network outside the protected perimeter.
+
+**Rules and Policies**
+A rule controls what kind of traffic is allowed, or denied.
+
+For example, let's take a look at a rule allowing inbound TCP traffic on port 8080 (Linux & Windows).
+
+On Linux, the most common tool to manage the firewall is iptables, which will be used for the example below.
+
+`iptables -A INPUT -i eth0 -p tcp --dport 8080 -j ACCEPT`
+Let's break it down:
+
+`-A INPUT`: Append a new rule to the end of the INPUT chain.
+`-i eth0`: The interface from which the traffic would come through.
+`-p tcp`: Specified protocol.
+`--dport 8080`: Destination port to which the traffic arrives.
+`-j ACCEPT`: Action for the configured rule.
+
+On Windows, while you could use Windows Defender Firewall GUI to manage firewall rules, when working with rules in bulk, you would be better off using PowerShell to accomplish that.
+The following example will use PowerShell Splatting to create a firewall rule:
+```powershell
+$params = @{
+    Name = "Custom-Web-In-TCP"
+    DisplayName = "Custom Web (TCP-In)"
+    Description = "Allow Inbound Traffic to Custom Website."
+    Enabled = "True"
+    Profile = @("Domain", "Private")
+    Direction = "Inbound"
+    Action = "Allow"
+    Protocol = "TCP"
+    LocalPort = 8080
+}
+New-NetFirewallRule @params
+```
+Let's break it down:
+`Name`, `DisplayName`, `Description`: Parameters taking in descriptive information, where Name and DisplayName are trying to adhere to the default Windows Firewall naming scheme.
+`Enabled`: Status of the rule, showing whether the rule will be enabled. (You can create rules and decide to enable them later at some point.)
+`Profile`: Windows Firewall Profiles that will be affected by the rule.
+`Direction`: Direction of the traffic for the rule.
+`Action`: Parameter that dictates whether the traffic will be allowed or denied based on this rule.
+`Protocol`: Specified protocol.
+`LocalPort`: Local port you direct the rule to.
+
+A ruleset is a collection of rules describing the traffic flow and a policy states how the rulesets should behave, in terms of how loose or strict the traffic constraints should be and what kind of traffic should be allowed.
+
+**Firewall States**
+Stateless and stateful firewall types describe what aspects of the transport layer they use to filter traffic.
+
+Stateless firewalls filter packets one by one and look only for source and destination information. They lack full visibility into the traffic that goes through.
+
+Stateful firewalls filter sessions of packets. The connection initiating packets determine whether the rest of the packets are allowed through without further inspection. Both firewall types have their pros and cons.
+
+There are also the Next-Generation firewalls, which use more advanced techniques to detect and prevent more complicated attacks.
+
+**Stateless Firewall**
+Stateless firewalls will make a decision to drop a packet by comparing each packet against an access control list individually. A benefit of this approach is that it is not very resource-intensive. Since stateless firewalls only deal with a single packet at a time and they lack full session visibility, they are unable to protect against any attack that gets split up into multiple packets.
+
+This means that if fishy traffic would be going through approved ports, let's say port 80, a stateless firewall would happily let it through since the rule says that incoming port 80 is allowed.
+
+Stateless firewalls operate in Layer 3 in the OSI Model model and can also be called network firewalls.
+
+**Stateful Firewall**
+The Stateful firewall, in addition to the rules already described for the stateless firewall, also analyzes traffic streams. This allows stateful firewalls to understand the TCP connection type or whether a packet is fragmented.
+
+A stateful firewall will determine whether the packets are related, thus once the first packets have been granted passage, it would start a session in which the following packets belonging to that particular session are given faster passage since the session initiating packet matched the defined rules.
+
+This means that when the malicious packets would have gotten through port 80 before, they are now being scrutinized further and if the firewall sees that something is off within the application layer, the connection would be dropped.
+
+Note: The application layer is the 7th layer in the OSI Model.
+Due to additional processing, stateful firewalls are not well suited for handling large amounts of connections and present an easier target for DDoS attacks. Thus, having a beefier stateless firewall to do the simple heavy lifting, would be the preferred way to go.
+
+NOTE: DDoS attack - Distributed Denial of Service attack is a scenario where many internet-connected devices are pointed toward a single attack surface and by overwhelming the victim, the attacked service will no longer be functional/available.
+
+**Next-Gen**
+Next-Generation Firewalls (NGFW) are taking the old single-purpose service to a new level, by adding features useful in a modern networking environment, such as Intrusion Detection and Prevention Systems (IDPS), Deep Packet Inspection (DPI), visibility of the entire network, ability to communicate with other security and/or reporting tools and more, thereby providing a more comprehensive all-in-one solution.
+
+Often, firewall is seen as too narrow of a term for it and these solutions are called security solutions, a more generic term encompassing an array of security features crammed in a single package.
+
+**Allow and Block Listing**
+There are two main approaches on how to manage your firewall policies.
+
+Default Allow: In this case, everything is allowed unless specifically denied. You block a malicious IP address or a set of malicious IP addresses. Configuring your firewall this way does not take much effort, but in terms of security, it does not provide the best protection either. The attacker will just assume a new IP address if they are determined to get in.
+
+
+Default Deny: Everything is blocked except the traffic that has been explicitly defined in the rulesets. This takes a great amount of effort, especially when trying to implement it in a large environment. The firewall rulesets have to be constantly updated and you must have the knowledge to distinguish the necessary traffic, so you would not end up in a scenario where you are blocking your own employees and/or company partners, instead of potential malicious actors.
+
+**Firewall Form Factors**
+Depending on the use cases, there are different options to choose from when deciding, which kind of firewall you need for a particular scenario.
+
+Small combo devices: The router in your home has a built-in firewall, which could be configured and managed by your ISP if the device has been purchased/rented from an ISP. Depending on the ISP, they may give you access to your device, so you can manage the firewall yourself, or you could also buy your own device and manage it yourself.
+
+These little and cheap devices are meant for a very small user base. They are suitable for home use and could also handle a small office.
+
+Software-defined networking: In the age of cloud computing, users are presented with the ability to manage virtual firewalls, via GUI and possibly via API in the cloud environment.
+
+Appliances: For a larger environment with a lot of traffic, you may want to consider purchasing a firewall in a form of an appliance. Appliances have traditionally been rack-mounted hardware, although today they can also be software packages. Depending on your networking needs, you may want to use a third-party firewall product when working inside a software-defined network, instead of the default offering.
+
+Appliances are usually black boxes with set hardware and fixed software. The manufacturer will provide support for the hardware and the OS on it, while the consumer will have limited access to the core function of the device. The user can access a set of functionality on the shell or via the web interface.
+NOTE: Black box: A device the consumer does not have full access to, thus making it difficult for the consumer to know what is going on inside it. The consumer relies on the service provider to keep the appliance running.
+
+These appliances are usually tiered. The more you are willing to pay, the more performance you will get. You should spend some time figuring out how powerful a firewall you need for your environment.
+
+OS integrated firewall: Every desktop and server Operating System has firewall functionality built into it, allowing further protection from possible threats within the network. These are by default very permissive, allowing either a lot of traffic through or all of it.
+
+NOTE: While having an additional firewall on the host in addition to the network firewall may seem a bit excessive to some, having overlapping controls to protect sensitive information may be necessary, or even required, depending on the policies and/or legal requirements in place.
+
+Web Application Firewall (WAF): These firewalls are made to handle HTTP traffic in particular. A higher-level firewall may or may not know about the specific attacks performed against a web server, while a WAF can be configured to mitigate any possible vulnerabilities on the website.
+
 
 ### PCAP Forensics: Wireshark
 
